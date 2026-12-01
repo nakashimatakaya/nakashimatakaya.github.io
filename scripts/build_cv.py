@@ -39,7 +39,7 @@ INK = colors.HexColor('#282329')
 MUTED = colors.HexColor('#5c565c')
 STYLES = {
     'body': ParagraphStyle('body', fontName=FONT, fontSize=10.7, leading=14.6, textColor=INK, spaceAfter=8),
-    'compact': ParagraphStyle('compact', fontName=FONT, fontSize=10.7, leading=14.6, textColor=INK, spaceAfter=4),
+    'compact': ParagraphStyle('compact', fontName=FONT, fontSize=10.7, leading=14.6, textColor=INK, spaceAfter=2.5),
     'small': ParagraphStyle('small', fontName=FONT, fontSize=9.7, leading=13, textColor=MUTED, spaceAfter=8),
     'section': ParagraphStyle('section', fontName=BOLD, fontSize=12.8, leading=17, textColor=WINE, spaceBefore=16, spaceAfter=9, keepWithNext=True),
     'subsection': ParagraphStyle('subsection', fontName=BOLD, fontSize=11.5, leading=15, textColor=INK, spaceBefore=10, spaceAfter=8, keepWithNext=True),
@@ -213,10 +213,14 @@ section('Awards')
 for x in SITE['awards']:
     entry(x['date'], x['title'], x.get('cvDetail', x['org']), x.get('href'), style='compact')
 
+section('Research funding')
+for x in SITE['funding']:
+    entry(x['date'], x['title'], x['tag'] + '. ' + x['meta'], x.get('href'), style='compact')
+
 section('Invited lectures and conference presentations')
 story.append(para('Titles translated from Japanese. The SAS entry records the published program listing.', 'small'))
 for x in SITE['talks']:
-    entry(x['date'], x['title'], CV['talk_metadata'].get(x['date'],x['meta']),x.get('href'))
+    entry(x['date'], x['title'], CV['talk_metadata'].get(x['date'],x['meta']),x.get('href'), style='compact')
 
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, rightMargin=47, leftMargin=47, topMargin=54, bottomMargin=49, title='Takaya Nakashima, M.D. | Curriculum Vitae', author='Takaya Nakashima', subject='Academic curriculum vitae, updated '+CV['updated'])

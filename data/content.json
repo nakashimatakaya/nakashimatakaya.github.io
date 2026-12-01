@@ -1060,6 +1060,15 @@
         "desc": "「録音肺音の分離技術解析の透析前後の coarse crackles 変化への臨床的応用」"
       }
     ],
+    "funding": [
+      {
+        "date": "2022〜2024年度",
+        "title": "NU-CLEAR Training Program 研究助成金",
+        "tag": "長崎大学大学院医歯薬学総合研究科",
+        "meta": "年50万円、3年間で計150万円。",
+        "href": "https://www.mh.nagasaki-u.ac.jp/kaihatu/center/staff/pamphlet/pdf/guide202404.pdf#page=7"
+      }
+    ],
     "societies": [
       {
         "name": "日本集中治療医学会",
@@ -2153,6 +2162,15 @@
         "title": "Young Investigator Award (Clinical Research)",
         "org": "87th Kyushu Branch Autumn Meeting, Japanese Respiratory Society and affiliated societies",
         "desc": "Clinical application of separation-technique analysis of recorded lung sounds to coarse crackle changes before and after dialysis"
+      }
+    ],
+    "funding": [
+      {
+        "date": "FY2022–2024",
+        "title": "NU-CLEAR Training Program research grant",
+        "tag": "Nagasaki University Graduate School of Biomedical Sciences",
+        "meta": "JPY 500,000 per year for three years (JPY 1,500,000 in total).",
+        "href": "https://www.mh.nagasaki-u.ac.jp/kaihatu/center/staff/pamphlet/pdf/guide202404.pdf#page=7"
       }
     ],
     "societies": [

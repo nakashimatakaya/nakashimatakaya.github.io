@@ -2,7 +2,7 @@
   "ja": {
     "heroLead": "長崎大学病院の麻酔科医・生物統計家。診療データを用いた臨床研究と統計解析に取り組んでいます。",
     "profileIntro": "長崎大学病院 麻酔集中治療部 医師・臨床研究センター 助手",
-    "profileBody": "臨床研究センターでは研究デザインと統計解析を担当しています。長崎大学大学院医歯薬学総合研究科の博士課程に在籍し、TXP Medicalとの共同研究にも参加しています。",
+    "profileBody": "臨床研究センターで研究デザインと統計解析を担当し、TXP Medicalとの共同研究にも参加しています。",
     "researchIntro": "敗血症や周術期の診療データを中心に、治療の開始時期や患者ごとの経過を研究しています。",
     "researchThemes": [
       {
@@ -36,7 +36,7 @@
   "en": {
     "heroLead": "At Nagasaki University Hospital, I study treatment timing and patient trajectories in sepsis and perioperative care.",
     "profileIntro": "Physician, Department of Anesthesiology and Intensive Care Medicine; Research Associate, Clinical Research Center, Nagasaki University Hospital",
-    "profileBody": "I work on study design and statistical analysis at the Clinical Research Center. I am enrolled in the doctoral program at Nagasaki University Graduate School of Biomedical Sciences and collaborate with TXP Medical.",
+    "profileBody": "I work on study design and statistical analysis at the Clinical Research Center and collaborate with TXP Medical.",
     "researchIntro": "I study when to start treatment and how patients change over time. My work uses intensive care and perioperative cohorts, with related research in chronic kidney disease.",
     "researchThemes": [
       {

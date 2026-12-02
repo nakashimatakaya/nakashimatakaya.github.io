@@ -7,6 +7,7 @@ C=json.loads((ROOT/'data/copy.json').read_text(encoding='utf-8'))
 R=json.loads((ROOT/'data/research.json').read_text(encoding='utf-8'))
 CV=json.loads((ROOT/'data/cv.json').read_text(encoding='utf-8'))
 SCHOLAR=CV['google_scholar_url']
+ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
@@ -80,13 +81,13 @@ for lang in ['ja','en']:
  papers=[(y,p) for y,p in all_papers if p.get('type') in {'journal_article','correspondence','letter'}]
  abstracts=[(y,p) for y,p in all_papers if p.get('type')=='conference_abstract']
  nav=[('profile','Profile' if en else 'プロフィール'),('research','Research' if en else '研究・論文'),('writing','Writing' if en else '執筆・発信'),('talks','Talks' if en else '講演'),('teaching','Teaching' if en else '教育')]
- title='Takaya Nakashima, M.D. | Anesthesiology, critical care and biostatistics' if en else '中島誉也 | 臨床と統計の橋渡しを。'
+ title=f'{ENGLISH_NAME} | Anesthesiology, critical care and biostatistics' if en else f"中島誉也（{CV['honorific_suffix']}） | 臨床と統計の橋渡しを。"
  hero='<span class="hero-line">Clinical care.</span><span class="hero-line"><em>Statistical thinking.</em></span>' if en else '<span class="hero-line">臨床と統計の</span><span class="hero-line"><em>橋渡し</em>を。</span>'
  hreflang='/en/' if en else '/'
  switch='<a href="../" lang="ja" hreflang="ja">日本語</a><span aria-current="page">EN</span>' if en else '<span aria-current="page">JA</span><a href="./en/" lang="en" hreflang="en">EN</a>'
  news=d['news']
  author='中島 誉也' if not en else 'Takaya Nakashima'
- profile_meta=[('所属','長崎大学病院 麻酔集中治療部','臨床研究センター 助手'),('大学院','長崎大学大学院 医歯薬学総合研究科','麻酔集中治療 博士課程'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Anesthesiology & Intensive Care / Clinical Research Center'),('Graduate program','Nagasaki University','Doctoral program in Anesthesiology & Intensive Care Medicine'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
+ profile_meta=[('所属','長崎大学病院 麻酔集中治療部','臨床研究センター 助手'),('学位','博士号（長崎大学）','医歯薬学総合研究科 医療科学専攻、2026年12月2日取得'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Anesthesiology & Intensive Care / Clinical Research Center'),('Doctoral degree','PhD','Graduate School of Biomedical Sciences, Nagasaki University, December 2, 2026'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
  meta=''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}{f"<small>{esc(c)}</small>" if c else ""}</dd></div>' for a,b,c in profile_meta)
  awards=''.join(f'<li><span>{esc(a["date"])}</span><div><h3>{link(a["href"],esc(a["title"])) if a.get("href") else esc(a["title"])}</h3><p>{esc(a["org"])}</p><p>{esc(a["desc"])}</p></div></li>' for a in d['awards'])
  societies=''.join(f'<li>{esc(x["name"])} <span>{esc(x["since"])}</span></li>' for x in d['societies'])
@@ -155,7 +156,7 @@ for lang in ['ja','en']:
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{base}style.css?v=20261127b">
 <script defer src="{base}site.js?v=20261127"></script>
-<script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'Person','name':'中島誉也','alternateName':'Takaya Nakashima','jobTitle':'Anesthesiologist and Biostatistician','url':'https://nakashimatakaya.github.io/','image':'https://nakashimatakaya.github.io/portrait.jpg','worksFor':{'@type':'Organization','name':'Nagasaki University Hospital'},'sameAs':[SCHOLAR,'https://researchmap.jp/nakataka8228',LINKEDIN,'https://orcid.org/0009-0001-4214-3945','https://github.com/nakashimatakaya']},ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'Person','name':'中島誉也','alternateName':'Takaya Nakashima','honorificSuffix':CV['honorific_suffix'],'jobTitle':'Anesthesiologist and Biostatistician','url':'https://nakashimatakaya.github.io/','image':'https://nakashimatakaya.github.io/portrait.jpg','worksFor':{'@type':'Organization','name':'Nagasaki University Hospital'},'sameAs':[SCHOLAR,'https://researchmap.jp/nakataka8228',LINKEDIN,'https://orcid.org/0009-0001-4214-3945','https://github.com/nakashimatakaya']},ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -174,7 +175,7 @@ for lang in ['ja','en']:
   <div class="hero-copy">
    <p class="eyebrow">ANESTHESIOLOGY <span>·</span> BIOSTATISTICS</p>
    <h1>{hero}</h1>
-   <p class="hero-name">{author}<span>{'麻酔科医・生物統計家' if not en else 'M.D. / Anesthesiologist & Biostatistician'}</span></p>
+   <p class="hero-name">{esc(ENGLISH_NAME) if en else author}<span>{'麻酔科医・生物統計家' if not en else 'Anesthesiologist & Biostatistician'}</span></p>
    <p class="hero-lead">{esc(cp['heroLead'])}</p>
    <div class="hero-links"><a class="button" href="#selected-research">{'代表研究を見る' if not en else 'Selected research'}<span aria-hidden="true">↓</span></a><a class="quiet-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">{'英文CV（PDF）' if not en else 'Academic CV (PDF)'}<span aria-hidden="true">↗</span></a></div>
   </div>
@@ -189,7 +190,7 @@ for lang in ['ja','en']:
 <aside class="news"><div class="container"><span class="eyebrow">{esc(news['label'])}</span><span class="news-date">{esc(news['date'])}</span><a href="{esc(news['href'])}" target="_blank" rel="noopener noreferrer">{esc(news['title'])}<span aria-hidden="true">↗</span></a></div></aside>
 <section class="section container" id="profile">
  {section_head('01','PROFILE','プロフィール' if not en else 'About me')}
- <div class="profile-grid"><div class="profile-copy"><h3>{author}<span>{'Takaya Nakashima, M.D.' if not en else 'Nagasaki University Hospital'}</span></h3><p>{esc(cp['profileIntro'])}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF)<span aria-hidden="true">↗</span></a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
+ <div class="profile-grid"><div class="profile-copy"><h3>{esc(ENGLISH_NAME) if en else author}<span>{esc(ENGLISH_NAME) if not en else 'Nagasaki University Hospital'}</span></h3><p>{esc(cp['profileIntro'])}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF)<span aria-hidden="true">↗</span></a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
  <details class="disclosure profile-details" id="awards"><summary><span>{'受賞・所属学会' if not en else 'Awards & memberships'}</span><span aria-hidden="true" class="plus"></span></summary><div class="award-grid"><ol class="award-list">{awards}</ol><div><h3>{'所属学会' if not en else 'Memberships'}</h3><ul class="society-list">{societies}</ul></div></div></details>
  <details class="disclosure" id="funding"><summary><span>{'研究助成' if not en else 'Research funding'}</span><span aria-hidden="true" class="plus"></span></summary><ol class="record-list">{''.join(record(x,lang,'funding') for x in d['funding'])}</ol></details>
 </section>

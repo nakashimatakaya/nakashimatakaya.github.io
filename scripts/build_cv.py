@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CV = json.loads((ROOT / 'data/cv.json').read_text())
 SITE = json.loads((ROOT / 'data/content.json').read_text())['en']
 OUT = ROOT / 'Takaya_Nakashima_CV.pdf'
+DISPLAY_NAME = f"Takaya Nakashima, {CV['honorific_suffix']}"
 font_candidates = [
     Path(os.environ.get('CV_FONT_DIR', '/nonexistent')),
     Path('/usr/share/fonts/truetype/liberation2'),
@@ -126,7 +127,7 @@ def header_footer(canvas, doc):
     canvas.saveState()
     canvas.setFont(FONT, 8.7)
     canvas.setFillColor(MUTED)
-    canvas.drawString(47, A4[1]-31, 'TAKAYA NAKASHIMA, M.D.  |  CURRICULUM VITAE')
+    canvas.drawString(47, A4[1]-31, f"TAKAYA NAKASHIMA, {CV['honorific_suffix']}  |  CURRICULUM VITAE")
     canvas.drawRightString(A4[0]-47, A4[1]-31, 'Updated '+CV['updated'])
     canvas.setStrokeColor(colors.HexColor('#d8cdcf'))
     canvas.line(47, A4[1]-38, A4[0]-47, A4[1]-38)
@@ -136,7 +137,7 @@ def header_footer(canvas, doc):
     canvas.drawRightString(A4[0]-47, 24, str(doc.page))
     canvas.restoreState()
 
-story = [para('Takaya Nakashima, M.D.', 'name'), para('Anesthesiologist and biostatistician', 'subtitle')]
+story = [para(DISPLAY_NAME, 'name'), para('Anesthesiologist and biostatistician', 'subtitle')]
 profile_links = [
     url('https://nakashimatakaya.github.io/en/', 'Personal website'),
     url('https://researchmap.jp/nakataka8228?lang=en', 'researchmap'),
@@ -223,6 +224,6 @@ for x in SITE['talks']:
     entry(x['date'], x['title'], CV['talk_metadata'].get(x['date'],x['meta']),x.get('href'), style='compact')
 
 
-doc = SimpleDocTemplate(str(OUT), pagesize=A4, rightMargin=47, leftMargin=47, topMargin=54, bottomMargin=49, title='Takaya Nakashima, M.D. | Curriculum Vitae', author='Takaya Nakashima', subject='Academic curriculum vitae, updated '+CV['updated'])
+doc = SimpleDocTemplate(str(OUT), pagesize=A4, rightMargin=47, leftMargin=47, topMargin=54, bottomMargin=49, title=f'{DISPLAY_NAME} | Curriculum Vitae', author='Takaya Nakashima', subject='Academic curriculum vitae, updated '+CV['updated'])
 doc.build(story,onFirstPage=header_footer,onLaterPages=header_footer)
 print(OUT)

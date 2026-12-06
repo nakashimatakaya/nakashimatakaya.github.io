@@ -219,7 +219,7 @@ for x in SITE['funding']:
     entry(x['date'], x['title'], x['tag'] + '. ' + x['meta'], x.get('href'), style='compact')
 
 section('Invited lectures and conference presentations')
-story.append(para('Titles translated from Japanese. The SAS entry records the published program listing.', 'small'))
+story.append(para('Japanese titles are translated into English. The SAS entry records the published program listing.', 'small'))
 for x in SITE['talks']:
     entry(x['date'], x['title'], CV['talk_metadata'].get(x['date'],x['meta']),x.get('href'), style='compact')
 

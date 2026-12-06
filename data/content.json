@@ -680,6 +680,36 @@
         "year": "2023",
         "items": [
           {
+            "href": "https://doi.org/10.1681/ASN.20233411S1659a",
+            "title": "Association of Serum Magnesium Concentration with Renal Prognosis in Patients with CKD",
+            "authorsPre": "S. Kishi, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", T. Goto, H. Nagasu, N. Kashihara",
+            "authorsFull": [
+              "Seiji Kishi",
+              "Takaya Nakashima",
+              "Tadahiro Goto",
+              "Hajime Nagasu",
+              "Naoki Kashihara"
+            ],
+            "journal": "Journal of the American Society of Nephrology",
+            "venue": "Journal of the American Society of Nephrology 34(11S):659",
+            "volume": "34",
+            "issue": "11S",
+            "pages": "659",
+            "publicationDate": "2023-11-03",
+            "doi": "10.1681/ASN.20233411S1659a",
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "sourceUrl": "https://www.asn-online.org/education/kidneyweek/2023/program-abstract.aspx?controlId=3939494",
+            "publicationNote": "ASN Kidney Week 2023、ポスター抄録 FR-PO915。"
+          },
+          {
             "href": "https://doi.org/10.1007/s00134-023-07190-w",
             "title": "Clinical implications of urine output-based sepsis-associated acute kidney injury",
             "authorsPre": "D. Kasugai, ",
@@ -793,6 +823,38 @@
             "issue": "1",
             "pages": "250",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://doi.org/10.21203/rs.3.rs-547619/v1",
+            "title": "Association between Preoperative Toe Perfusion Index and Maternal Core Temperature Decrease during Cesarean Delivery Under Spinal Anesthesia: A Prospective Cohort Study",
+            "authorsPre": "S. Kaneko, K. Hara, S. Sato, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", Y. Kawazoe, M. Taguchi, S. Urabe, A. Nakao, K. Hamada, M. Yamaguchi, T. Hara",
+            "authorsFull": [
+              "Shohei Kaneko",
+              "Kentaro Hara",
+              "Shuntaro Sato",
+              "Takaya Nakashima",
+              "Yurika Kawazoe",
+              "Miyako Taguchi",
+              "Shigehiko Urabe",
+              "Akiha Nakao",
+              "Kozue Hamada",
+              "Michiko Yamaguchi",
+              "Tetsuya Hara"
+            ],
+            "journal": "Research Square",
+            "venue": "Research Square, version 1",
+            "publicationDate": "2021-06-01",
+            "doi": "10.21203/rs.3.rs-547619/v1",
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "preprint",
+            "articleType": "Preprint",
+            "peerReviewed": false,
+            "publishedVersionUrl": "https://doi.org/10.1186/s12871-021-01470-y",
+            "publicationNote": "2021年6月1日公開。BMC Anesthesiology掲載論文の査読前原稿。"
           }
         ]
       }
@@ -939,6 +1001,16 @@
         "href": "https://www.mh.nagasaki-u.ac.jp/research/news/data/2025/20250724_seminar2025.pdf",
         "plain": true,
         "highlight": false
+      },
+      {
+        "date": "2024.09.14",
+        "title": "The relationship between serum magnesium levels and kidney prognosis in patients with chronic kidney disease - Analysis of Real-World Data in the Treatment of Chronic Kidney Disease in Japan-",
+        "meta": "日本腎臓学会・欧州腎臓学会合同シンポジウム（京都）、P-042。岸誠司（発表者）、中島誉也、後藤匡啓、長洲一、柏原直樹。",
+        "tag": "ポスター共同演者",
+        "href": "https://www.m-toyou.com/khiaas2024/data/accepted_list_longevity_symposim.pdf#page=4",
+        "plain": false,
+        "highlight": false,
+        "authorsSourceUrl": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202411005A-sokatsu.pdf#page=5"
       },
       {
         "date": "2024.03",
@@ -1783,6 +1855,36 @@
         "year": "2023",
         "items": [
           {
+            "href": "https://doi.org/10.1681/ASN.20233411S1659a",
+            "title": "Association of Serum Magnesium Concentration with Renal Prognosis in Patients with CKD",
+            "authorsPre": "S. Kishi, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", T. Goto, H. Nagasu, N. Kashihara",
+            "authorsFull": [
+              "Seiji Kishi",
+              "Takaya Nakashima",
+              "Tadahiro Goto",
+              "Hajime Nagasu",
+              "Naoki Kashihara"
+            ],
+            "journal": "Journal of the American Society of Nephrology",
+            "venue": "Journal of the American Society of Nephrology 34(11S):659",
+            "volume": "34",
+            "issue": "11S",
+            "pages": "659",
+            "publicationDate": "2023-11-03",
+            "doi": "10.1681/ASN.20233411S1659a",
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "sourceUrl": "https://www.asn-online.org/education/kidneyweek/2023/program-abstract.aspx?controlId=3939494",
+            "publicationNote": "ASN Kidney Week 2023, poster abstract FR-PO915."
+          },
+          {
             "href": "https://doi.org/10.1007/s00134-023-07190-w",
             "title": "Clinical implications of urine output-based sepsis-associated acute kidney injury",
             "authorsPre": "D. Kasugai, ",
@@ -1896,6 +1998,38 @@
             "issue": "1",
             "pages": "250",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://doi.org/10.21203/rs.3.rs-547619/v1",
+            "title": "Association between Preoperative Toe Perfusion Index and Maternal Core Temperature Decrease during Cesarean Delivery Under Spinal Anesthesia: A Prospective Cohort Study",
+            "authorsPre": "S. Kaneko, K. Hara, S. Sato, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", Y. Kawazoe, M. Taguchi, S. Urabe, A. Nakao, K. Hamada, M. Yamaguchi, T. Hara",
+            "authorsFull": [
+              "Shohei Kaneko",
+              "Kentaro Hara",
+              "Shuntaro Sato",
+              "Takaya Nakashima",
+              "Yurika Kawazoe",
+              "Miyako Taguchi",
+              "Shigehiko Urabe",
+              "Akiha Nakao",
+              "Kozue Hamada",
+              "Michiko Yamaguchi",
+              "Tetsuya Hara"
+            ],
+            "journal": "Research Square",
+            "venue": "Research Square, version 1",
+            "publicationDate": "2021-06-01",
+            "doi": "10.21203/rs.3.rs-547619/v1",
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "preprint",
+            "articleType": "Preprint",
+            "peerReviewed": false,
+            "publishedVersionUrl": "https://doi.org/10.1186/s12871-021-01470-y",
+            "publicationNote": "Posted June 1, 2021. Preprint of the article published in BMC Anesthesiology."
           }
         ]
       }
@@ -2042,6 +2176,16 @@
         "href": "https://www.mh.nagasaki-u.ac.jp/research/news/data/2025/20250724_seminar2025.pdf",
         "plain": true,
         "highlight": false
+      },
+      {
+        "date": "2024.09.14",
+        "title": "The relationship between serum magnesium levels and kidney prognosis in patients with chronic kidney disease - Analysis of Real-World Data in the Treatment of Chronic Kidney Disease in Japan-",
+        "meta": "Kidney Health in Aging and Aged Societies: JSN/ERA Symposium in collaboration with JSDT, Kyoto. Poster P-042. Seiji Kishi (presenter), Takaya Nakashima, Tadahiro Goto, Hajime Nagasu, Naoki Kashihara.",
+        "tag": "POSTER COAUTHOR",
+        "href": "https://www.m-toyou.com/khiaas2024/data/accepted_list_longevity_symposim.pdf#page=4",
+        "plain": false,
+        "highlight": false,
+        "authorsSourceUrl": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202411005A-sokatsu.pdf#page=5"
       },
       {
         "date": "2024.03",

@@ -1110,6 +1110,14 @@
     ],
     "awards": [
       {
+        "date": "2026.12.07",
+        "tag": "学会賞",
+        "title": "2027年度 若手奨励賞（臨床研究）受賞決定",
+        "org": "日本麻酔科学会",
+        "desc": "対象は敗血症性ショックでノルアドレナリン増量後にバソプレシンを追加する時期を検討した研究です。学会の規定により、第74回年次学術集会での授賞記念講演をもって正式に授与されます。",
+        "href": "https://anesth.or.jp/img/upload/news/b139f79f37aceb5abbc67e7855000e08.pdf"
+      },
+      {
         "date": "2026.11",
         "tag": "PAPER AWARD",
         "title": "令和8年度 長崎大学インパクト論文賞",
@@ -1168,9 +1176,9 @@
       }
     ],
     "news": {
-      "label": "学会賞選考結果",
+      "label": "受賞",
       "date": "2026.12.07",
-      "title": "日本麻酔科学会2027年度若手奨励賞（臨床研究）の受賞予定者に選ばれました",
+      "title": "日本麻酔科学会2027年度若手奨励賞（臨床研究）の受賞が決まりました",
       "href": "https://anesth.or.jp/img/upload/news/b139f79f37aceb5abbc67e7855000e08.pdf"
     }
   },
@@ -2285,6 +2293,15 @@
     ],
     "awards": [
       {
+        "date": "2026.12.07",
+        "tag": "AWARD",
+        "title": "2027 Young Investigator Award (Clinical Research)",
+        "org": "Japanese Society of Anesthesiologists",
+        "desc": "The society named Takaya Nakashima the recipient for his study of when to add vasopressin after norepinephrine escalation in septic shock. Formal conferral follows the award lecture at the 74th Annual Meeting.",
+        "href": "https://anesth.or.jp/img/upload/news/b139f79f37aceb5abbc67e7855000e08.pdf",
+        "cvDetail": "The Japanese Society of Anesthesiologists named Takaya Nakashima the recipient for his study of vasopressin timing in septic shock. Formal conferral follows the award lecture at the 74th Annual Meeting."
+      },
+      {
         "date": "2026.11",
         "tag": "PAPER AWARD",
         "title": "Nagasaki University Impactful Paper Award",
@@ -2344,9 +2361,9 @@
       }
     ],
     "news": {
-      "label": "SOCIETY NEWS",
+      "label": "AWARD",
       "date": "2026.12.07",
-      "title": "Selected for the 2027 Young Investigator Award (Clinical Research) of the Japanese Society of Anesthesiologists",
+      "title": "The Japanese Society of Anesthesiologists named me the recipient of its 2027 Young Investigator Award (Clinical Research)",
       "href": "https://anesth.or.jp/img/upload/news/b139f79f37aceb5abbc67e7855000e08.pdf"
     }
   }

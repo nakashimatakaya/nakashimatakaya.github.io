@@ -214,11 +214,6 @@ section('Awards')
 for x in SITE['awards']:
     entry(x['date'], x['title'], x.get('cvDetail', x['org']), x.get('href'), style='compact')
 
-if CV.get('award_selections'):
-    section('Announced award selections')
-    for x in CV['award_selections']:
-        entry(x['date'], x['title'], x['detail'], x['href'], style='compact')
-
 section('Research funding')
 for x in SITE['funding']:
     entry(x['date'], x['title'], x['tag'] + '. ' + x['meta'], x.get('href'), style='compact')

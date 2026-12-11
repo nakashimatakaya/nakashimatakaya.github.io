@@ -6,7 +6,7 @@
         "items": [
           {
             "href": "https://doi.org/10.1016/j.chstcc.2026.100351",
-            "title": "Dissociation between ventilator-associated event surveillance and mortality with higher PEEP",
+            "title": "Dissociation Between Ventilator-Associated Event Surveillance and Mortality With Higher Positive End-Expiratory Pressure",
             "authorsPre": "M. Nishikimi, K. Nishida, S. Nakahashi, ",
             "me": "T. Nakashima",
             "authorsPost": ", T. Goto, Y. Tanabe, S. Ohshimo, N. Shime",
@@ -928,22 +928,52 @@
     ],
     "notes": [
       {
-        "date": "2025.06",
+        "date": "2026.09",
         "tag": "GEN AI",
-        "title": "AIスライド＆学会ポスター作成完全ガイド — Genspark × Figma で資料作成を10分の1に",
-        "href": "https://note.com/nakashima_takaya/n/n3b833d52cec4"
+        "title": "「AIっぽい」スライドを見ると、なぜ聞く気がなくなるのか",
+        "href": "https://note.com/nakashima_takaya/n/nb3bb5dc261b9"
       },
       {
-        "date": "2024.06",
-        "tag": "RESEARCH DX",
-        "title": "日々忙しい研究者がコスパ良く論文を書くためのTips 文献検索・管理編",
-        "href": "https://note.com/nakashima_takaya/n/nab5c8941cbc2"
+        "date": "2026.07",
+        "tag": "GEN AI",
+        "title": "Codex・Claude CodeとObsidianの文献ウォッチ",
+        "href": "https://note.com/nakashima_takaya/n/n78d4c9e70a8c"
+      },
+      {
+        "date": "2026.05",
+        "tag": "GEN AI",
+        "title": "AI時代の臨床研究者は、どこに立つべきか",
+        "href": "https://note.com/nakashima_takaya/n/n7df7b7bcc2f2"
+      },
+      {
+        "date": "2026.04",
+        "tag": "GEN AI",
+        "title": "【研究者向け】学会ポスターを1時間で作る完全マニュアル：Claudeでウィザードプロンプトに回答するだけでA0縦の編集可能PPTXが完成する方法",
+        "href": "https://note.com/nakashima_takaya/n/n130eeb41667c"
+      },
+      {
+        "date": "2025.10",
+        "tag": "GEN AI",
+        "title": "若手医師が考えるGen AI時代におけるskillingについて",
+        "href": "https://note.com/nakashima_takaya/n/n16ce8ffc65a3"
+      },
+      {
+        "date": "2025.06",
+        "tag": "GEN AI",
+        "title": "AIスライド&学会ポスター作成完全ガイド - Genspark × Figma プレゼン資料作成を10分の1に短縮するワークフロー",
+        "href": "https://note.com/nakashima_takaya/n/n3b833d52cec4"
       },
       {
         "date": "2024.01",
         "tag": "DATABASE",
-        "title": "オペ室のデータ革命：MOVER（Operating Room Vitals and Events Repository）完全解説",
+        "title": "オペ室のデータ革命: MOVER(Medical Informatics Operating Room Vitals and Events Repository) 完全解説",
         "href": "https://note.com/nakashima_takaya/n/ne33aaf9f99a7"
+      },
+      {
+        "date": "2023.02",
+        "tag": "RESEARCH DX",
+        "title": "日々忙しい研究者がコスパ良く論文を書くためのTips 文献検索・管理編",
+        "href": "https://note.com/nakashima_takaya/n/nab5c8941cbc2"
       }
     ],
     "talks": [
@@ -1189,7 +1219,7 @@
         "items": [
           {
             "href": "https://doi.org/10.1016/j.chstcc.2026.100351",
-            "title": "Dissociation between ventilator-associated event surveillance and mortality with higher PEEP",
+            "title": "Dissociation Between Ventilator-Associated Event Surveillance and Mortality With Higher Positive End-Expiratory Pressure",
             "authorsPre": "M. Nishikimi, K. Nishida, S. Nakahashi, ",
             "me": "T. Nakashima",
             "authorsPost": ", T. Goto, Y. Tanabe, S. Ohshimo, N. Shime",
@@ -2111,22 +2141,52 @@
     ],
     "notes": [
       {
-        "date": "2025.06",
+        "date": "2026.09",
         "tag": "GEN AI",
-        "title": "A complete guide to AI slides and conference posters — Genspark and Figma",
-        "href": "https://note.com/nakashima_takaya/n/n3b833d52cec4"
+        "title": "Why do slides that look AI-generated lose the audience?",
+        "href": "https://note.com/nakashima_takaya/n/nb3bb5dc261b9"
       },
       {
-        "date": "2024.06",
-        "tag": "RESEARCH DX",
-        "title": "Tips for busy researchers: literature search and reference management",
-        "href": "https://note.com/nakashima_takaya/n/nab5c8941cbc2"
+        "date": "2026.07",
+        "tag": "GEN AI",
+        "title": "Tracking new papers with Codex, Claude Code and Obsidian",
+        "href": "https://note.com/nakashima_takaya/n/n78d4c9e70a8c"
+      },
+      {
+        "date": "2026.05",
+        "tag": "GEN AI",
+        "title": "The role of clinical researchers in the age of AI",
+        "href": "https://note.com/nakashima_takaya/n/n7df7b7bcc2f2"
+      },
+      {
+        "date": "2026.04",
+        "tag": "GEN AI",
+        "title": "Creating an editable conference poster with Claude and PowerPoint",
+        "href": "https://note.com/nakashima_takaya/n/n130eeb41667c"
+      },
+      {
+        "date": "2025.10",
+        "tag": "GEN AI",
+        "title": "Building clinical research skills in the age of generative AI",
+        "href": "https://note.com/nakashima_takaya/n/n16ce8ffc65a3"
+      },
+      {
+        "date": "2025.06",
+        "tag": "GEN AI",
+        "title": "Creating slides and conference posters with Genspark and Figma",
+        "href": "https://note.com/nakashima_takaya/n/n3b833d52cec4"
       },
       {
         "date": "2024.01",
         "tag": "DATABASE",
-        "title": "The data revolution in the OR: a complete guide to MOVER",
+        "title": "MOVER, a database of operating room vital signs and events",
         "href": "https://note.com/nakashima_takaya/n/ne33aaf9f99a7"
+      },
+      {
+        "date": "2023.02",
+        "tag": "RESEARCH DX",
+        "title": "Literature searches and reference management for busy researchers",
+        "href": "https://note.com/nakashima_takaya/n/nab5c8941cbc2"
       }
     ],
     "talks": [

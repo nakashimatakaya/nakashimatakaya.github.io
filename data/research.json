@@ -1,65 +1,65 @@
 {
   "en": {
-    "intro": "Selected studies cover treatment timing, ICU registry research, and longitudinal methods. Each entry links to the original paper.",
+    "intro": "These studies examine treatment decisions and outcomes in intensive care.",
     "items": [
       {
-        "title": "Vasopressin initiation in septic shock",
+        "title": "When should vasopressin be added in septic shock?",
         "journal": "Intensive Care Medicine",
         "year": "2026",
         "role": "First and corresponding author",
-        "body": "We compared ultra-early and early adjunctive vasopressin initiation after norepinephrine escalation using MIMIC-IV and eICU-CRD. We used target trial emulation with the clone-censor-weight method to compare the treatment strategies.",
-        "methods": "Target trial emulation · Clone-censor-weight · ICU databases",
+        "body": "We emulated a target trial using data from 3,810 patients. Once norepinephrine reached 0.25 μg/kg/min, the estimated 28-day mortality risk was 48.1% for starting vasopressin within 3 hours and 53.0% for starting it after 3 but within 6 hours. The risk difference was −5.0 percentage points (95% CI −6.8 to −3.2).",
+        "methods": "Target trial emulation · Clone-censor-weight method · MIMIC-IV · eICU-CRD",
         "href": "https://doi.org/10.1007/s00134-026-08575-3",
         "code": "https://github.com/nakashimatakaya/vasopressin-timing-target-trial-emulation"
       },
       {
-        "title": "Anaphylactic shock in Japanese ICUs",
+        "title": "What happens after ICU discharge following anaphylactic shock?",
         "journal": "Journal of Anesthesia, Analgesia and Critical Care",
         "year": "2026",
         "role": "First and corresponding author",
-        "body": "Using JIPAD, we described the clinical characteristics, management, and outcomes of 643 adult ICU admissions with registry-identified anaphylactic shock. The study covers fiscal years 2015–2023 at participating Japanese ICUs.",
-        "methods": "Multicenter registry · Descriptive epidemiology · JIPAD",
+        "body": "We studied 643 adult ICU admissions with a registry diagnosis of anaphylactic shock in Japan. Of the 21 patients who died in hospital, 11 died after leaving the ICU alive.",
+        "methods": "Multicenter registry · JIPAD · Fiscal years 2015–2023",
         "href": "https://doi.org/10.1186/s44158-026-00464-x"
       },
       {
-        "title": "Lactate trajectories in acute cardiovascular disease",
+        "title": "How long does lactate decline in acute cardiovascular disease?",
         "journal": "International Heart Journal",
         "year": "2024",
         "role": "First and corresponding author",
-        "body": "We used functional data analysis based on nonlinear mixed-effects models to estimate the timeframe of lactate reduction in adults with acute cardiovascular disease.",
+        "body": "We modeled repeated lactate measurements to estimate how long levels continued to fall. The estimated duration was 30 hours for acute heart failure (95% CI 23 to 37) and 40 hours for aortic dissection (95% CI 33 to 47).",
         "methods": "Functional data analysis · Nonlinear mixed-effects models",
         "href": "https://doi.org/10.1536/ihj.23-659"
       }
     ]
   },
   "ja": {
-    "intro": "治療の開始時期、ICU登録症例の記述研究、経時データ解析を扱った代表研究です。各研究から原著論文を参照できます。",
+    "intro": "集中治療での治療選択や患者さんの経過を調べた研究です。",
     "items": [
       {
-        "title": "敗血症性ショックにおけるバソプレシンの開始時期",
+        "title": "敗血症性ショックでバソプレシンをいつ追加するか",
         "journal": "Intensive Care Medicine",
         "year": "2026",
         "role": "筆頭・責任著者",
-        "body": "MIMIC-IVとeICU-CRDを用い、ノルアドレナリン増量後のバソプレシン超早期併用と早期併用を比較しました。Target trial emulationとclone-censor-weight法で治療開始戦略を検討した研究です。",
-        "methods": "Target trial emulation · Clone-censor-weight · ICUデータベース",
+        "body": "敗血症性ショックの3,810例を対象に、ノルアドレナリンが一定量に達した後、バソプレシンを追加する時期が異なる2つの治療方針を比較しました。重み付け後の28日死亡リスクは、3時間以内に追加する方針で48.1%、3時間を超え6時間以内に追加する方針で53.0%でした（リスク差 −5.0ポイント、95%信頼区間 −6.8〜−3.2）。",
+        "methods": "Target trial emulation · Clone-censor-weight法 · MIMIC-IV · eICU-CRD",
         "href": "https://doi.org/10.1007/s00134-026-08575-3",
         "code": "https://github.com/nakashimatakaya/vasopressin-timing-target-trial-emulation"
       },
       {
-        "title": "日本のICUにおけるアナフィラキシーショック",
+        "title": "アナフィラキシーショックでICUに入った患者さんの転帰",
         "journal": "Journal of Anesthesia, Analgesia and Critical Care",
         "year": "2026",
         "role": "筆頭・責任著者",
-        "body": "JIPADでアナフィラキシーショックと登録された成人のICU入室643件について、臨床像、診療内容、転帰を記述しました。対象は2015〜2023年度の参加施設の登録症例です。",
-        "methods": "多施設レジストリ · 記述疫学 · JIPAD",
+        "body": "日本の集中治療データベースで、アナフィラキシーショックと登録された成人のICU入室643件を調べました。入院中の死亡21件のうち、10件はICU在室中、11件はICU退室後でした。",
+        "methods": "多施設レジストリ · JIPAD · 2015〜2023年度",
         "href": "https://doi.org/10.1186/s44158-026-00464-x"
       },
       {
-        "title": "急性心血管疾患における乳酸値の経時変化",
+        "title": "急性心血管疾患で乳酸値の低下は何時間続くか",
         "journal": "International Heart Journal",
         "year": "2024",
         "role": "筆頭・責任著者",
-        "body": "急性心血管疾患の成人を対象に、非線形混合効果モデルに基づく関数データ解析を用い、乳酸値が低下するまでの時間を推定しました。",
+        "body": "繰り返し測定した血中乳酸値から、低下が続く時間を疾患別に推定しました。急性心不全では30時間（95%信頼区間 23〜37時間）、大動脈解離では40時間（同 33〜47時間）でした。",
         "methods": "関数データ解析 · 非線形混合効果モデル",
         "href": "https://doi.org/10.1536/ihj.23-659"
       }

@@ -1,5 +1,5 @@
 {
-  "updated": "December 8, 2026",
+  "updated": "December 12, 2026",
   "honorific_suffix": "MD, PhD",
   "source_note": "Physician appointment began in April 2024, confirmed by the author on October 30, 2026. The dissertation application records enrollment in the Department of Medical and Dental Sciences on April 1, 2022. Nagasaki University confirmed doctoral degree conferral on December 2, 2026. Publications, teaching, writing, memberships, awards and presentations are synchronized with the October 30, 2026 researchmap audit and publisher/PubMed evidence. The author confirmed peer review of the 2023 Intensive Care Medicine correspondence and the 2022 Nagasaki Medical Journal article. English titles of Japanese-language outputs are translations for this CV. Publications and Google Scholar profile reconciled with publisher, PubMed and Crossref records on November 8, 2026. Journal publications, corrections, conference abstracts and preprints are listed separately. Publisher and university records checked November 27, 2026.",
   "positions": [
@@ -37,7 +37,7 @@
     ]
   ],
   "methods": "Target trial emulation; clone-censor-weight estimation; marginal structural models; survival analysis; nonlinear mixed-effects models; functional data analysis; clinical prediction and machine learning. Software: R and Python.",
-  "research_profile": "I study treatment timing and patient trajectories in sepsis and perioperative care. My work uses clinical databases and multicenter registries, including MIMIC-IV, eICU-CRD, JIPAD and J-CKD-DB-Ex. I work on study design and statistical analysis at the Clinical Research Center, Nagasaki University Hospital.",
+  "research_profile": "I study treatment timing in septic shock and patient trajectories in perioperative care. My work includes a target trial emulation of vasopressin initiation published in Intensive Care Medicine. At Nagasaki University Hospital, I collaborate with clinical teams on study design and statistical analysis.",
   "credential": "Japan Statistical Society Certificate, Grade Pre-1",
   "publication_metadata": {
     "https://doi.org/10.1186/s44158-026-00464-x": {
@@ -331,7 +331,7 @@
     "June 2021 - present",
     "November 2020 - present"
   ],
-  "updated_iso": "2026-12-08",
+  "updated_iso": "2026-12-12",
   "google_scholar_url": "https://scholar.google.com/citations?user=UVULTp0AAAAJ&hl=en",
   "peer_review_service": [
     {

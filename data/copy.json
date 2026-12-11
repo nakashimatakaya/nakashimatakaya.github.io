@@ -1,9 +1,9 @@
 {
   "ja": {
-    "heroLead": "長崎大学病院の麻酔科医・生物統計家。診療データを用いた臨床研究と統計解析に取り組んでいます。",
-    "profileIntro": "長崎大学病院 麻酔集中治療部 医師・臨床研究センター 助手",
-    "profileBody": "臨床研究センターで研究デザインと統計解析を担当し、TXP Medicalとの共同研究にも参加しています。",
-    "researchIntro": "敗血症や周術期の診療データを中心に、治療の開始時期や患者ごとの経過を研究しています。",
+    "heroLead": "長崎大学病院の麻酔科医・生物統計家です。敗血症の治療を始めるタイミングや、手術前後の患者さんの経過を研究しています。",
+    "profileIntro": "長崎大学病院 臨床研究センター 助手。麻酔集中治療部で診療に携わっています。",
+    "profileBody": "臨床研究センターでは、医師や研究者と一緒に研究を計画し、データを解析しています。TXP Medicalとの共同研究にも参加しています。",
+    "researchIntro": "診療録や多施設のレジストリを使い、集中治療や周術期の診療で生まれた疑問を検討しています。",
     "researchThemes": [
       {
         "title": "臨床疫学・因果推論",
@@ -28,16 +28,16 @@
         "body": "録音した肺音を分離・解析し、透析前後のcoarse cracklesの変化を調べました。日本呼吸器学会九州支部秋季学術講演会で育成賞（臨床研究部門）を受賞。"
       }
     ],
-    "teachingIntro": "長崎大学で医学統計学を担当しています。mJOHNSNOWでは全5回の講座で生成AIを使った研究と論文執筆を教えました。",
-    "writingIntro": "医学統計と臨床研究での生成AI活用について執筆しています。noteには文献検索やスライド作成の手順、周術期データベースの解説を掲載しています。",
-    "contactBody": "集中治療、臨床疫学、生物統計学に関する共同研究のご相談を受け付けています。研究の問いや計画の概要を添えてメールでご連絡ください。統計解析や講演のご相談もこちらへどうぞ。",
-    "profileResearch": "敗血症性ショックにおけるバソプレシンの開始時期を検討した筆頭・責任著者論文が、2026年にIntensive Care Medicineに掲載されました。"
+    "teachingIntro": "長崎大学の医学部と歯学部で医学統計学を教えています。mJOHNSNOWでは、文献検索から論文執筆まで生成AIをどう使うかを全5回の講座で扱いました。",
+    "writingIntro": "医学統計や臨床研究での生成AIの使い方について、医学誌やウェブで執筆しています。",
+    "contactBody": "共同研究、統計解析、講演のご相談はメールでお寄せください。研究のご相談には、調べたいことや研究計画の概要を添えていただけると助かります。",
+    "profileResearch": "敗血症性ショックで昇圧薬を追加する時期を調べた研究を、筆頭・責任著者としてIntensive Care Medicineに発表しました。"
   },
   "en": {
-    "heroLead": "At Nagasaki University Hospital, I study treatment timing and patient trajectories in sepsis and perioperative care.",
-    "profileIntro": "Physician, Department of Anesthesiology and Intensive Care Medicine; Research Associate, Clinical Research Center, Nagasaki University Hospital",
-    "profileBody": "I work on study design and statistical analysis at the Clinical Research Center and collaborate with TXP Medical.",
-    "researchIntro": "I study when to start treatment and how patients change over time. My work uses intensive care and perioperative cohorts, with related research in chronic kidney disease.",
+    "heroLead": "I’m an anesthesiologist and biostatistician at Nagasaki University Hospital. I study treatment timing in sepsis and how patients fare before and after surgery.",
+    "profileIntro": "I practice anesthesiology and intensive care medicine at Nagasaki University Hospital in Japan.",
+    "profileBody": "As a Research Associate at the Clinical Research Center, I work with clinicians to design studies and analyze data. I also collaborate with TXP Medical.",
+    "researchIntro": "I use clinical records and multicenter registries to study treatment decisions and patient outcomes in critical care and perioperative medicine.",
     "researchThemes": [
       {
         "title": "Clinical epidemiology and causal inference",
@@ -62,9 +62,9 @@
         "body": "I separated and analyzed recorded lung sounds to examine changes in coarse crackles before and after dialysis. This work received the Young Investigator Award in Clinical Research at the Japanese Respiratory Society's Kyushu Branch Autumn Meeting."
       }
     ],
-    "teachingIntro": "I teach medical statistics at Nagasaki University. I also taught a five-session course on generative AI for research and paper writing at mJOHNSNOW.",
+    "teachingIntro": "I teach medical statistics in the Schools of Medicine and Dentistry at Nagasaki University. At mJOHNSNOW, I taught a five-session course on using generative AI in clinical research and scientific writing.",
     "writingIntro": "I write about medical statistics and the use of generative AI in clinical research. My articles on note cover literature searches, slide preparation, and perioperative databases.",
-    "contactBody": "I welcome conversations with clinicians and researchers in anesthesiology, critical care, and clinical epidemiology. Please email me about academic exchange, research collaboration, or teaching.",
-    "profileResearch": "I am the first and corresponding author of a target trial emulation of vasopressin initiation in septic shock, published in Intensive Care Medicine in 2026."
+    "contactBody": "I welcome inquiries about research collaborations, clinical training, and academic exchange. For research inquiries, please include a brief description of your question or study design.",
+    "profileResearch": "I was the first and corresponding author of a study in Intensive Care Medicine on when to start vasopressin in septic shock."
   }
 }

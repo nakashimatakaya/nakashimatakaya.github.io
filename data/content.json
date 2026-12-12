@@ -544,6 +544,36 @@
             "venue": "Research Square"
           },
           {
+            "href": "https://doi.org/10.21203/rs.3.rs-6575802/v1",
+            "title": "Prediction of Estimated Glomerular Filtration Rate Slope and Kidney Prognosis of Patients with Chronic Kidney Disease",
+            "authorsPre": "H. Nagasu, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", K. Ihara, R. Fujimori, T. Goto, D. Nitta, S. Kishi, T. Sasaki, N. Kashihara",
+            "authorsFull": [
+              "Hajime Nagasu",
+              "Takaya Nakashima",
+              "Katsuhito Ihara",
+              "Ryo Fujimori",
+              "Tadahiro Goto",
+              "Daisuke Nitta",
+              "Seiji Kishi",
+              "Tamaki Sasaki",
+              "Naoki Kashihara"
+            ],
+            "journal": "Research Square",
+            "venue": "Research Square, version 1",
+            "publicationDate": "2025-05-16",
+            "doi": "10.21203/rs.3.rs-6575802/v1",
+            "first": false,
+            "coFirst": null,
+            "corresponding": null,
+            "type": "preprint",
+            "articleType": "Preprint",
+            "peerReviewed": false,
+            "publishedVersionUrl": "https://doi.org/10.1038/s41598-026-38246-8",
+            "publicationNote": "Scientific Reports掲載論文の査読前原稿。"
+          },
+          {
             "href": "https://doi.org/10.1097/CCM.0000000000006621",
             "title": "Phenotypes of Functional Decline or Recovery in Sepsis ICU Survivors: Insights From a 1-Year Follow-Up Multicenter Cohort Analysis",
             "authorsPre": "K. Liu, ",
@@ -1755,6 +1785,36 @@
             "journal": "Research Square",
             "pages": null,
             "venue": "Research Square"
+          },
+          {
+            "href": "https://doi.org/10.21203/rs.3.rs-6575802/v1",
+            "title": "Prediction of Estimated Glomerular Filtration Rate Slope and Kidney Prognosis of Patients with Chronic Kidney Disease",
+            "authorsPre": "H. Nagasu, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", K. Ihara, R. Fujimori, T. Goto, D. Nitta, S. Kishi, T. Sasaki, N. Kashihara",
+            "authorsFull": [
+              "Hajime Nagasu",
+              "Takaya Nakashima",
+              "Katsuhito Ihara",
+              "Ryo Fujimori",
+              "Tadahiro Goto",
+              "Daisuke Nitta",
+              "Seiji Kishi",
+              "Tamaki Sasaki",
+              "Naoki Kashihara"
+            ],
+            "journal": "Research Square",
+            "venue": "Research Square, version 1",
+            "publicationDate": "2025-05-16",
+            "doi": "10.21203/rs.3.rs-6575802/v1",
+            "first": false,
+            "coFirst": null,
+            "corresponding": null,
+            "type": "preprint",
+            "articleType": "Preprint",
+            "peerReviewed": false,
+            "publishedVersionUrl": "https://doi.org/10.1038/s41598-026-38246-8",
+            "publicationNote": "Preprint of the article published in Scientific Reports."
           },
           {
             "href": "https://doi.org/10.1097/CCM.0000000000006621",

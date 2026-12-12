@@ -291,6 +291,16 @@
       "first_author": false,
       "co_first_author": false,
       "corresponding": null
+    },
+    "https://doi.org/10.21203/rs.3.rs-6575802/v1": {
+      "details": "Posted May 16, 2025. Version 1. Preprint of the article in Scientific Reports",
+      "doi": "10.21203/rs.3.rs-6575802/v1",
+      "venue": "Research Square",
+      "article_type": "Preprint",
+      "peer_reviewed": false,
+      "first_author": false,
+      "co_first_author": null,
+      "corresponding": null
     }
   },
   "conference_abstract": {

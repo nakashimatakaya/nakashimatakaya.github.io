@@ -7,6 +7,7 @@ C=json.loads((ROOT/'data/copy.json').read_text(encoding='utf-8'))
 R=json.loads((ROOT/'data/research.json').read_text(encoding='utf-8'))
 CV=json.loads((ROOT/'data/cv.json').read_text(encoding='utf-8'))
 SCHOLAR=CV['google_scholar_url']
+RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
@@ -86,7 +87,7 @@ def trace():
  <g fill="currentColor">{circles}</g>
  <path class="curve" pathLength="1" d="M0 119C97 100 120 20 213 41S356 128 480 60Q613 -7 720 56" stroke="currentColor" stroke-width="2.2"/>
  </svg>'''
-SOCIALS=[('researchmap','https://researchmap.jp/nakataka8228'),('Google Scholar',SCHOLAR),('ORCID','https://orcid.org/0009-0001-4214-3945'),('LinkedIn',LINKEDIN),('GitHub','https://github.com/nakashimatakaya'),('X','https://x.com/naka_takaya'),('note','https://note.com/nakashima_takaya')]
+SOCIALS=[('researchmap','https://researchmap.jp/nakataka8228'),('Google Scholar',SCHOLAR),('ResearchGate',RESEARCHGATE),('ORCID','https://orcid.org/0009-0001-4214-3945'),('LinkedIn',LINKEDIN),('GitHub','https://github.com/nakashimatakaya'),('X','https://x.com/naka_takaya'),('note','https://note.com/nakashima_takaya')]
 for_socials=''.join(link(url, name) for name, url in SOCIALS)
 for lang in ['ja','en']:
  en=lang=='en';d=D[lang];cp=C[lang];base='../' if en else './'
@@ -210,7 +211,7 @@ for lang in ['ja','en']:
   <a href="#writing"><strong>{len(writings)}</strong><span>{'執筆・翻訳' if not en else 'Writing & translation'}</span></a>
   <a href="#talks"><strong>{len(d['talks'])}</strong><span>{'講演・発表' if not en else 'Talks & presentations'}</span></a>
  </nav>
- <div class="profile-grid"><div class="profile-copy"><h3>{esc(ENGLISH_NAME) if en else author}<span>{esc(ENGLISH_NAME) if not en else 'Nagasaki University Hospital'}</span></h3><p>{esc(cp['profileIntro'])}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF)<span aria-hidden="true">↗</span></a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
+ <div class="profile-grid"><div class="profile-copy"><h3>{esc(ENGLISH_NAME) if en else author}<span>{esc(ENGLISH_NAME) if not en else 'Nagasaki University Hospital'}</span></h3><p>{esc(cp['profileIntro'])}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link(RESEARCHGATE,'ResearchGate')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF)<span aria-hidden="true">↗</span></a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
  <details class="disclosure profile-details" id="awards"><summary><span>{'受賞・所属学会' if not en else 'Awards & memberships'}</span><span aria-hidden="true" class="plus"></span></summary><div class="award-grid"><ol class="award-list">{awards}</ol><div><h3>{'所属学会' if not en else 'Memberships'}</h3><ul class="society-list">{societies}</ul></div></div></details>
  <details class="disclosure" id="funding"><summary><span>{'研究助成' if not en else 'Research funding'}</span><span aria-hidden="true" class="plus"></span></summary><ol class="record-list">{''.join(record(x,lang,'funding') for x in d['funding'])}</ol></details>
 </section>

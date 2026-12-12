@@ -42,7 +42,7 @@ python3 scripts/build_cv.py
 
 - SASユーザー総会2026はプログラム掲載内容として記録している。講演・学会発表の件数には、プログラム掲載の発表も含む。
 - 2026年10月7日の高知大学での特別講演は、最終案内と[researchmapの登録内容](https://researchmap.jp/nakataka8228/presentations/55321962)に基づく。
-- 連絡先欄からresearchmap、ORCID、Google Scholar、LinkedIn、GitHub、X、noteに移動できる。LinkedInは本人の公開プロフィールURLを使用する。
+- 連絡先欄からresearchmap、ORCID、Google Scholar、ResearchGate、LinkedIn、GitHub、X、noteに移動できる。LinkedInは本人の公開プロフィールURLを使用する。
 - mJOHNSNOWの担当年月は未確認のため掲載していない。
 - 「Gen AI時代のタイパ・コスパ論文執筆術」は医学書院の[公式連載一覧](https://www.igaku-shoin.co.jp/paperplus/series/00001)に基づき、全10回のWeb連載1件として掲載する。旧サイトの同名の書籍項目と連載項目を統合した。
 - 正式な論文名・演題名は維持し、紹介文とは分けて管理する。

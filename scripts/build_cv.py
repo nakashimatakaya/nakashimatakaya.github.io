@@ -144,6 +144,8 @@ profile_links = [
 ]
 if CV.get('google_scholar_url'):
     profile_links.append(url(CV['google_scholar_url'], 'Google Scholar'))
+if CV.get('researchgate_url'):
+    profile_links.append(url(CV['researchgate_url'], 'ResearchGate'))
 profile_links.extend([
     url('https://orcid.org/0009-0001-4214-3945', 'ORCID 0009-0001-4214-3945'),
     url('https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/', 'LinkedIn'),

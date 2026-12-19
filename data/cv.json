@@ -1,5 +1,5 @@
 {
-  "updated": "December 12, 2026",
+  "updated": "December 19, 2026",
   "honorific_suffix": "MD, PhD",
   "source_note": "Physician appointment began in April 2024, confirmed by the author on October 30, 2026. The dissertation application records enrollment in the Department of Medical and Dental Sciences on April 1, 2022. Nagasaki University confirmed doctoral degree conferral on December 2, 2026. Publications, teaching, writing, memberships, awards and presentations are synchronized with the October 30, 2026 researchmap audit and publisher/PubMed evidence. The author confirmed peer review of the 2023 Intensive Care Medicine correspondence and the 2022 Nagasaki Medical Journal article. English titles of Japanese-language outputs are translations for this CV. Publications and Google Scholar profile reconciled with publisher, PubMed and Crossref records on November 8, 2026. Journal publications, corrections, conference abstracts and preprints are listed separately. Publisher and university records checked November 27, 2026.",
   "positions": [
@@ -156,7 +156,7 @@
       "details": "2022;97(1):1-6. In Japanese",
       "title": "Potential of a lung sound analysis system using a new recording device and signal separation as an aid to physician auscultation",
       "venue": "Nagasaki Medical Journal",
-      "authors": "Nakashima T, Onagase Y, Fukahori S, Fukushima C, Iriki H, Nagae Y, Yamaguchi H, Sakamoto N, Ishimatsu Y, Yamada R, et al.",
+      "authors": "Nakashima T, Obase Y, Fukahori S, Fukushima C, et al.",
       "peer_reviewed": true,
       "article_type": "Original article",
       "corresponding": null,
@@ -301,6 +301,61 @@
       "first_author": false,
       "co_first_author": null,
       "corresponding": null
+    },
+    "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402257350511819": {
+      "authors": "Nakashima T, Sato S, Sekino M, Tanaka T, Sonoo T, Goto T, Shibata J, Osawa I, Izumikawa K, Tasaki O, Hara T",
+      "title": "Bacterial species and outcomes in patients with bacteremia requiring intensive care: a retrospective cohort study",
+      "venue": "Journal of the Japanese Society of Intensive Care Medicine",
+      "details": "2024;31(Suppl 1):S753. Abstract SRO04-4. In Japanese",
+      "article_type": "Published conference abstract",
+      "peer_reviewed": null,
+      "first_author": true,
+      "co_first_author": false,
+      "corresponding": null
+    },
+    "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402225109001995": {
+      "authors": "Nakahashi S, Suzuki K, Ito Y, Kazuma S, Kawanobe Y, Shima M, Sofue T, Tanaka A, Tanabe Y, Nakashima T, et al.",
+      "title": "Probable ventilator-associated pneumonia identified through ventilator-associated event surveillance",
+      "venue": "Journal of the Japanese Society of Intensive Care Medicine",
+      "details": "2024;31(Suppl 1):S423. Abstract PD19-2. In Japanese",
+      "article_type": "Published conference abstract",
+      "peer_reviewed": null,
+      "first_author": false,
+      "co_first_author": false,
+      "corresponding": null
+    },
+    "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402279775605507": {
+      "authors": "Tanabe Y, Suzuki K, Ito Y, Kazuma S, Kawanobe Y, Shima M, Sofue T, Tanaka A, Nakashima T, Nakahashi S, et al.",
+      "title": "Ventilator-associated events in a multicenter observational study: interim findings",
+      "venue": "46th Annual Meeting of the Japanese Society of Respiratory Care Medicine",
+      "details": "2024. Abstract O11-4. In Japanese",
+      "article_type": "Published conference abstract",
+      "peer_reviewed": null,
+      "first_author": false,
+      "co_first_author": false,
+      "corresponding": null
+    },
+    "https://jeaweb.jp/files/activities/annual_meetings/33rd_kouenshu20230201.pdf#page=88": {
+      "authors": "Nakashima T, Sato S, Matsue Y, Nabeta T",
+      "title": "A prediction model for time to cardiovascular events in cardiac sarcoidosis",
+      "venue": "Journal of Epidemiology",
+      "details": "2023;33(Suppl 1):84. Abstract O-13. In Japanese",
+      "article_type": "Published conference abstract",
+      "peer_reviewed": null,
+      "first_author": true,
+      "co_first_author": false,
+      "corresponding": null
+    },
+    "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf#page=155": {
+      "authors": "Nakashima T, Obase Y, Fukahori S, Fukushima C, et al.",
+      "title": "Changes in coarse crackles before and after dialysis assessed by separating recorded lung sounds",
+      "venue": "87th Kyushu Branch Autumn Meeting of the Japanese Respiratory Society and affiliated societies",
+      "details": "2021, p. 151. Abstract 074. In Japanese",
+      "article_type": "Published conference abstract",
+      "peer_reviewed": null,
+      "first_author": true,
+      "co_first_author": false,
+      "corresponding": null
     }
   },
   "conference_abstract": {
@@ -341,7 +396,7 @@
     "June 2021 - present",
     "November 2020 - present"
   ],
-  "updated_iso": "2026-12-12",
+  "updated_iso": "2026-12-19",
   "researchgate_url": "https://www.researchgate.net/profile/Takaya-Nakashima-3",
   "google_scholar_url": "https://scholar.google.com/citations?user=UVULTp0AAAAJ&hl=en",
   "peer_review_service": [

@@ -663,6 +663,86 @@
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
           },
           {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402257350511819",
+            "title": "集中治療を要した菌血症患者における菌種と転帰の関連：過去起点コホート研究",
+            "authorsPre": "",
+            "me": "中島誉也",
+            "authorsPost": "、佐藤俊太朗、関野元裕、田中健之、園生智弘、後藤匡啓、柴田潤一郎、大沢樹輝、泉川公一、田崎修、原哲也",
+            "authorsFull": [
+              "中島誉也",
+              "佐藤俊太朗",
+              "関野元裕",
+              "田中健之",
+              "園生智弘",
+              "後藤匡啓",
+              "柴田潤一郎",
+              "大沢樹輝",
+              "泉川公一",
+              "田崎修",
+              "原哲也"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024-09",
+            "venue": "日本集中治療医学会雑誌 31(Suppl.1):S753（SRO04-4）",
+            "abstractNumber": "SRO04-4",
+            "volume": "31",
+            "issue": "Suppl 1",
+            "pages": "S753"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402225109001995",
+            "title": "人工呼吸器関連イベントから評価される人工呼吸器関連肺炎疑似症（Probable VAP）の実態",
+            "authorsPre": "中橋奨、鈴木圭、伊藤雄介、数馬聡、川野邊宥、嶋雅範、祖父江俊樹、田中愛子、田邉優子、",
+            "me": "中島誉也",
+            "authorsPost": "、ほか",
+            "authorsFull": [
+              "中橋奨",
+              "鈴木圭",
+              "伊藤雄介",
+              "数馬聡",
+              "川野邊宥",
+              "嶋雅範",
+              "祖父江俊樹",
+              "田中愛子",
+              "田邉優子",
+              "中島誉也",
+              "中村ゆかり",
+              "西村有起",
+              "橋内伸介",
+              "林淑朗",
+              "星野哲也",
+              "森山潔",
+              "山口嘉一",
+              "渡邉慎",
+              "山下千鶴",
+              "李賢雅",
+              "和田剛志",
+              "後藤匡啓",
+              "橋本悟",
+              "藤野裕士",
+              "志馬伸朗"
+            ],
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024-09",
+            "venue": "日本集中治療医学会雑誌 31(Suppl.1):S423（PD19-2）",
+            "abstractNumber": "PD19-2",
+            "volume": "31",
+            "issue": "Suppl 1",
+            "pages": "S423"
+          },
+          {
             "href": "https://doi.org/10.1007/s10157-024-02486-7",
             "title": "Association of serum magnesium levels with renal prognosis in patients with chronic kidney disease",
             "authorsPre": "S. Kishi, ",
@@ -703,6 +783,50 @@
             "issue": "8",
             "pages": "784-792",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402279775605507",
+            "title": "Ventilator-associated events（VAE）多施設共同観察研究（中間報告）：VAEの実態調査",
+            "authorsPre": "田邉優子、鈴木圭、伊藤雄介、数馬聡、川野邊宥、嶋雅範、祖父江俊樹、田中愛子、",
+            "me": "中島誉也",
+            "authorsPost": "、中橋奨、ほか",
+            "authorsFull": [
+              "田邉優子",
+              "鈴木圭",
+              "伊藤雄介",
+              "数馬聡",
+              "川野邊宥",
+              "嶋雅範",
+              "祖父江俊樹",
+              "田中愛子",
+              "中島誉也",
+              "中橋奨",
+              "中村ゆかり",
+              "西村有起",
+              "橋内伸介",
+              "林淑朗",
+              "星野哲也",
+              "森山潔",
+              "山口嘉一",
+              "山下理比路",
+              "山下千鶴",
+              "李賢雅",
+              "和田剛志",
+              "後藤匡啓",
+              "橋本悟",
+              "藤野裕士",
+              "志馬伸朗"
+            ],
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024",
+            "venue": "第46回日本呼吸療法医学会学術集会プログラム・抄録集（O11-4）",
+            "abstractNumber": "O11-4"
           }
         ]
       },
@@ -767,6 +891,32 @@
             "issue": "10",
             "pages": "1263-1265",
             "peerReviewEvidence": "Author confirmation, 30 October 2026"
+          },
+          {
+            "href": "https://jeaweb.jp/files/activities/annual_meetings/33rd_kouenshu20230201.pdf#page=88",
+            "title": "心臓サルコイドーシス患者における心血管イベント発症時間の予測モデルの構築",
+            "authorsPre": "",
+            "me": "中島誉也",
+            "authorsPost": "、佐藤俊太朗、末永祐哉、鍋田健",
+            "authorsFull": [
+              "中島誉也",
+              "佐藤俊太朗",
+              "末永祐哉",
+              "鍋田健"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2023-02",
+            "venue": "Journal of Epidemiology 33(Suppl. 1):84（O-13）",
+            "abstractNumber": "O-13",
+            "volume": "33",
+            "issue": "Suppl 1",
+            "pages": "84"
           }
         ]
       },
@@ -853,6 +1003,36 @@
             "issue": "1",
             "pages": "250",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf#page=155",
+            "title": "録音肺音の分離技術解析の透析前後のcoarse crackles変化への臨床的応用",
+            "authorsPre": "",
+            "me": "中島誉也",
+            "authorsPost": "、尾長谷靖、深堀範、福島千鶴、山田頼弥、酒井智弥、舩越哲、山下鮎子、西野友哉、迎寛",
+            "authorsFull": [
+              "中島誉也",
+              "尾長谷靖",
+              "深堀範",
+              "福島千鶴",
+              "山田頼弥",
+              "酒井智弥",
+              "舩越哲",
+              "山下鮎子",
+              "西野友哉",
+              "迎寛"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2021-10",
+            "venue": "第87回日本呼吸器学会ほか九州支部秋季学術講演会 抄録集, p. 151（074）",
+            "abstractNumber": "074",
+            "pages": "151"
           },
           {
             "href": "https://doi.org/10.21203/rs.3.rs-547619/v1",
@@ -1073,12 +1253,13 @@
         "authorsSourceUrl": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202411005A-sokatsu.pdf#page=5"
       },
       {
-        "date": "2024.03",
+        "date": "2024.03.16",
         "title": "集中治療を要した菌血症患者における菌種と転帰の関連：過去起点コホート研究",
-        "meta": "第51回 日本集中治療医学会学術集会",
+        "meta": "第51回日本集中治療医学会学術集会（札幌）、SRO04-4",
         "tag": "口演",
         "plain": true,
-        "highlight": false
+        "highlight": false,
+        "href": "https://www.jsicm.org/meeting/jsicm51/program/files/general_program_240308.pdf#page=71"
       },
       {
         "date": "2023.12.07",
@@ -1098,12 +1279,13 @@
         "highlight": false
       },
       {
-        "date": "2023.02",
+        "date": "2023.02.02",
         "title": "心臓サルコイドーシス患者における心血管イベント発症時間の予測モデルの構築",
-        "meta": "第33回 日本疫学会学術総会",
+        "meta": "第33回日本疫学会学術総会（浜松）、O-13",
         "tag": "口演",
         "plain": true,
-        "highlight": false
+        "highlight": false,
+        "href": "https://jeaweb.jp/files/activities/annual_meetings/33rd_kouenshu20230201.pdf#page=15"
       },
       {
         "date": "2022.11",
@@ -1119,7 +1301,7 @@
         "meta": "第87回日本呼吸器学会・日本結核 非結核性抗酸菌症学会・日本サルコイドーシス/肉芽腫性疾患学会 九州支部秋季学術講演会。演題番号074。熊本城ホール。",
         "tag": "育成賞（臨床研究部門）",
         "award": true,
-        "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf",
+        "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf#page=31",
         "plain": false,
         "highlight": true
       }
@@ -1141,6 +1323,14 @@
         "tag": "担当科目",
         "href": "https://researchmap.jp/nakataka8228/teaching_experience/55017056",
         "cvDate": "September 2026 - present"
+      },
+      {
+        "date": "2023.02.01",
+        "title": "Rで実践！美しいFigure & Tableを作成しよう",
+        "meta": "第33回日本疫学会学術総会 プレセミナー3（浜松）",
+        "tag": "チューター",
+        "href": "https://jeaweb.jp/activities/annual_meetings/no33/nittei_program.html",
+        "cvDate": "February 1, 2023"
       },
       {
         "date": "オンデマンド",
@@ -1906,6 +2096,88 @@
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
           },
           {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402257350511819",
+            "title": "Bacterial species and outcomes in patients with bacteremia requiring intensive care: a retrospective cohort study",
+            "authorsPre": "",
+            "me": "T. Nakashima",
+            "authorsPost": ", S. Sato, M. Sekino, T. Tanaka, T. Sonoo, T. Goto, J. Shibata, I. Osawa, K. Izumikawa, O. Tasaki, T. Hara",
+            "authorsFull": [
+              "中島誉也",
+              "佐藤俊太朗",
+              "関野元裕",
+              "田中健之",
+              "園生智弘",
+              "後藤匡啓",
+              "柴田潤一郎",
+              "大沢樹輝",
+              "泉川公一",
+              "田崎修",
+              "原哲也"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024-09",
+            "venue": "Journal of the Japanese Society of Intensive Care Medicine 31(Suppl 1):S753 · SRO04-4 (in Japanese)",
+            "abstractNumber": "SRO04-4",
+            "originalTitle": "集中治療を要した菌血症患者における菌種と転帰の関連：過去起点コホート研究",
+            "volume": "31",
+            "issue": "Suppl 1",
+            "pages": "S753"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402225109001995",
+            "title": "Probable ventilator-associated pneumonia identified through ventilator-associated event surveillance",
+            "authorsPre": "S. Nakahashi, K. Suzuki, Y. Ito, S. Kazuma, Y. Kawanobe, M. Shima, T. Sofue, A. Tanaka, Y. Tanabe, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", et al.",
+            "authorsFull": [
+              "中橋奨",
+              "鈴木圭",
+              "伊藤雄介",
+              "数馬聡",
+              "川野邊宥",
+              "嶋雅範",
+              "祖父江俊樹",
+              "田中愛子",
+              "田邉優子",
+              "中島誉也",
+              "中村ゆかり",
+              "西村有起",
+              "橋内伸介",
+              "林淑朗",
+              "星野哲也",
+              "森山潔",
+              "山口嘉一",
+              "渡邉慎",
+              "山下千鶴",
+              "李賢雅",
+              "和田剛志",
+              "後藤匡啓",
+              "橋本悟",
+              "藤野裕士",
+              "志馬伸朗"
+            ],
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024-09",
+            "venue": "Journal of the Japanese Society of Intensive Care Medicine 31(Suppl 1):S423 · PD19-2 (in Japanese)",
+            "abstractNumber": "PD19-2",
+            "originalTitle": "人工呼吸器関連イベントから評価される人工呼吸器関連肺炎疑似症（Probable VAP）の実態",
+            "volume": "31",
+            "issue": "Suppl 1",
+            "pages": "S423"
+          },
+          {
             "href": "https://doi.org/10.1007/s10157-024-02486-7",
             "title": "Association of serum magnesium levels with renal prognosis in patients with chronic kidney disease",
             "authorsPre": "S. Kishi, ",
@@ -1946,6 +2218,51 @@
             "issue": "8",
             "pages": "784-792",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402279775605507",
+            "title": "Ventilator-associated events in a multicenter observational study: interim findings",
+            "authorsPre": "Y. Tanabe, K. Suzuki, Y. Ito, S. Kazuma, Y. Kawanobe, M. Shima, T. Sofue, A. Tanaka, ",
+            "me": "T. Nakashima",
+            "authorsPost": ", S. Nakahashi, et al.",
+            "authorsFull": [
+              "田邉優子",
+              "鈴木圭",
+              "伊藤雄介",
+              "数馬聡",
+              "川野邊宥",
+              "嶋雅範",
+              "祖父江俊樹",
+              "田中愛子",
+              "中島誉也",
+              "中橋奨",
+              "中村ゆかり",
+              "西村有起",
+              "橋内伸介",
+              "林淑朗",
+              "星野哲也",
+              "森山潔",
+              "山口嘉一",
+              "山下理比路",
+              "山下千鶴",
+              "李賢雅",
+              "和田剛志",
+              "後藤匡啓",
+              "橋本悟",
+              "藤野裕士",
+              "志馬伸朗"
+            ],
+            "first": false,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2024",
+            "venue": "46th Annual Meeting of the Japanese Society of Respiratory Care Medicine · O11-4 (in Japanese)",
+            "abstractNumber": "O11-4",
+            "originalTitle": "Ventilator-associated events（VAE）多施設共同観察研究（中間報告）：VAEの実態調査"
           }
         ]
       },
@@ -2010,6 +2327,33 @@
             "issue": "10",
             "pages": "1263-1265",
             "peerReviewEvidence": "Author confirmation, 30 October 2026"
+          },
+          {
+            "href": "https://jeaweb.jp/files/activities/annual_meetings/33rd_kouenshu20230201.pdf#page=88",
+            "title": "A prediction model for time to cardiovascular events in cardiac sarcoidosis",
+            "authorsPre": "",
+            "me": "T. Nakashima",
+            "authorsPost": ", S. Sato, Y. Matsue, T. Nabeta",
+            "authorsFull": [
+              "中島誉也",
+              "佐藤俊太朗",
+              "末永祐哉",
+              "鍋田健"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2023-02",
+            "venue": "Journal of Epidemiology 33(Suppl 1):84 · O-13 (in Japanese)",
+            "abstractNumber": "O-13",
+            "originalTitle": "心臓サルコイドーシス患者における心血管イベント発症時間の予測モデルの構築",
+            "volume": "33",
+            "issue": "Suppl 1",
+            "pages": "84"
           }
         ]
       },
@@ -2096,6 +2440,37 @@
             "issue": "1",
             "pages": "250",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf#page=155",
+            "title": "Changes in coarse crackles before and after dialysis assessed by separating recorded lung sounds",
+            "authorsPre": "",
+            "me": "T. Nakashima",
+            "authorsPost": ", Y. Obase, S. Fukahori, C. Fukushima, et al.",
+            "authorsFull": [
+              "中島誉也",
+              "尾長谷靖",
+              "深堀範",
+              "福島千鶴",
+              "山田頼弥",
+              "酒井智弥",
+              "舩越哲",
+              "山下鮎子",
+              "西野友哉",
+              "迎寛"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2021-10",
+            "venue": "87th Kyushu Branch Autumn Meeting of the Japanese Respiratory Society and affiliated societies, p. 151 · 074 (in Japanese)",
+            "abstractNumber": "074",
+            "originalTitle": "録音肺音の分離技術解析の透析前後のcoarse crackles変化への臨床的応用",
+            "pages": "151"
           },
           {
             "href": "https://doi.org/10.21203/rs.3.rs-547619/v1",
@@ -2316,12 +2691,13 @@
         "authorsSourceUrl": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202411005A-sokatsu.pdf#page=5"
       },
       {
-        "date": "2024.03",
-        "title": "Causative organism and outcome in bacteremia requiring intensive care: a retrospective cohort study",
-        "meta": "51st Annual Meeting, Japanese Society of Intensive Care Medicine",
+        "date": "2024.03.16",
+        "title": "Bacterial species and outcomes in patients with bacteremia requiring intensive care: a retrospective cohort study",
+        "meta": "51st Annual Meeting of the Japanese Society of Intensive Care Medicine, Sapporo, Japan. SRO04-4.",
         "tag": "ORAL",
         "plain": true,
-        "highlight": false
+        "highlight": false,
+        "href": "https://www.jsicm.org/meeting/jsicm51/program/files/general_program_240308.pdf#page=71"
       },
       {
         "date": "2023.12.07",
@@ -2341,12 +2717,13 @@
         "highlight": false
       },
       {
-        "date": "2023.02",
+        "date": "2023.02.02",
         "title": "A prediction model for time to cardiovascular events in cardiac sarcoidosis",
-        "meta": "33rd Annual Meeting, Japan Epidemiological Association",
+        "meta": "33rd Annual Scientific Meeting of the Japan Epidemiological Association, Hamamatsu, Japan. O-13.",
         "tag": "ORAL",
         "plain": true,
-        "highlight": false
+        "highlight": false,
+        "href": "https://jeaweb.jp/files/activities/annual_meetings/33rd_kouenshu20230201.pdf#page=15"
       },
       {
         "date": "2022.11",
@@ -2358,11 +2735,11 @@
       },
       {
         "date": "2021.10.22",
-        "title": "Clinical application of separation-technique analysis of recorded lung sounds to changes in coarse crackles before and after dialysis",
+        "title": "Changes in coarse crackles before and after dialysis assessed by separating recorded lung sounds",
         "meta": "87th Kyushu Branch Autumn Meeting, Japanese Respiratory Society and affiliated societies. Abstract 074, Kumamoto Castle Hall.",
         "tag": "YOUNG INVESTIGATOR AWARD",
         "award": true,
-        "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf",
+        "href": "https://www.jrs.or.jp/meeting/kyushu/file/1022_87kyushu_program.pdf#page=31",
         "plain": false,
         "highlight": true
       }
@@ -2384,6 +2761,14 @@
         "tag": "COURSE",
         "href": "https://researchmap.jp/nakataka8228/teaching_experience/55017056",
         "cvDate": "September 2026 - present"
+      },
+      {
+        "date": "Feb 1, 2023",
+        "title": "Creating figures and tables in R",
+        "meta": "Tutor, Pre-seminar 3, 33rd Annual Scientific Meeting of the Japan Epidemiological Association, Hamamatsu, Japan.",
+        "tag": "TUTOR",
+        "href": "https://jeaweb.jp/activities/annual_meetings/no33/nittei_program.html",
+        "cvDate": "February 1, 2023"
       },
       {
         "date": "ON-DEMAND",

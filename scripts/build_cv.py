@@ -14,7 +14,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak, CondPageBreak
 
 ROOT = Path(__file__).resolve().parent.parent
 CV = json.loads((ROOT / 'data/cv.json').read_text())
@@ -191,6 +191,7 @@ for record_type, heading in [('correction', 'Corrections'), ('conference_abstrac
     items = [p for p in records if p['type'] == record_type]
     if not items:
         continue
+    story.append(CondPageBreak(150))
     section(heading)
     if record_type == 'preprint':
         story.append(para('Preprints have not completed journal peer review.', 'small'))
@@ -205,6 +206,7 @@ if CV.get('peer_review_service'):
     section('Peer review service')
     story.append(para('<br/>'.join(esc(x['years'])+' | '+esc(x['journal']) for x in CV['peer_review_service']), 'small'))
 
+story.append(CondPageBreak(115))
 section('Books, chapters, translations and articles')
 story.append(para('Japanese-language outputs; English titles below are translations for this CV.', 'small'))
 for x in SITE['writings']:

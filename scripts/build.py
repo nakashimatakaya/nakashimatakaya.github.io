@@ -103,6 +103,8 @@ for lang in ['ja','en']:
  news=d['news']
  author='中島 誉也' if not en else 'Takaya Nakashima'
  profile_meta=[('所属','長崎大学病院 臨床研究センター 助手','麻酔集中治療部'),('学位','博士（医学）長崎大学','医歯薬学総合研究科 医療科学専攻、2026年12月2日取得'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Research Associate, Clinical Research Center · Anesthesiology and Intensive Care Medicine'),('Doctoral degree','PhD','Graduate School of Biomedical Sciences, Nagasaki University, December 2, 2026'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
+ number_label='Researcher number' if en else '研究者番号'
+ profile_meta.append(('e-Rad',f"{number_label} {CV['erad_researcher_number']}",''))
  meta=''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}{f"<small>{esc(c)}</small>" if c else ""}</dd></div>' for a,b,c in profile_meta)
  awards=''.join(f'<li><span>{esc(a["date"])}</span><div><h3>{link(a["href"],esc(a["title"])) if a.get("href") else esc(a["title"])}</h3><p>{esc(a["org"])}</p><p>{esc(a["desc"])}</p></div></li>' for a in d['awards'])
  societies=''.join(f'<li>{esc(x["name"])} <span>{esc(x["since"])}</span></li>' for x in d['societies'])

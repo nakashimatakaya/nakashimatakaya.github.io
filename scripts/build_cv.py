@@ -146,11 +146,14 @@ if CV.get('google_scholar_url'):
     profile_links.append(url(CV['google_scholar_url'], 'Google Scholar'))
 if CV.get('researchgate_url'):
     profile_links.append(url(CV['researchgate_url'], 'ResearchGate'))
-profile_links.extend([
-    url('https://orcid.org/0009-0001-4214-3945', 'ORCID 0009-0001-4214-3945'),
-    url('https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/', 'LinkedIn'),
-])
-story.append(para('Nagasaki University Hospital, Nagasaki, Japan<br/>'+url('mailto:takaya.nakashima@nagasaki-u.ac.jp','takaya.nakashima@nagasaki-u.ac.jp')+'<br/>'+' | '.join(profile_links), 'small'))
+profile_links.append(url('https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/', 'LinkedIn'))
+email = url('mailto:takaya.nakashima@nagasaki-u.ac.jp', 'takaya.nakashima@nagasaki-u.ac.jp')
+orcid = url('https://orcid.org/0009-0001-4214-3945', 'ORCID 0009-0001-4214-3945')
+story.append(para('<br/>'.join([
+    'Nagasaki University Hospital, Nagasaki, Japan | ' + email,
+    orcid + ' | e-Rad Researcher Number ' + esc(CV['erad_researcher_number']),
+    ' | '.join(profile_links),
+]), 'small'))
 section('Research profile')
 story.append(para(esc(CV['research_profile'])))
 section('Appointments')

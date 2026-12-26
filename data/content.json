@@ -351,6 +351,29 @@
             "issue": "1",
             "pages": "8883",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202602287578396827",
+            "title": "AI時代の臨床研究者の立ち振る舞い（生成AIとどう付き合うか）",
+            "authorsPre": "",
+            "me": "中島誉也",
+            "authorsPost": "",
+            "authorsFull": [
+              "中島誉也"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2026",
+            "venue": "Cardiovascular Anesthesia 30(Suppl):154（EL2）",
+            "volume": "30",
+            "issue": "Suppl",
+            "pages": "154",
+            "abstractNumber": "EL2"
           }
         ]
       },
@@ -1201,7 +1224,7 @@
         "title": "生成AI支援による統計解析実務の有用性と課題",
         "meta": "SASユーザー総会2026 Day0企画セッション「アカデミアでの統計解析業務はどう進めるべきか」。中島誉也、佐藤俊太朗。SAS Institute Japan本社。公開プログラムに基づく。",
         "tag": "企画セッション",
-        "href": "https://sas-user2026.ywstat.jp/",
+        "href": "https://sas-user2026.ywstat.jp/program.html",
         "plain": false,
         "highlight": true
       },
@@ -1219,7 +1242,7 @@
         "title": "AI時代の臨床研究者の立ち振る舞い（生成AIとどう付き合うか）",
         "meta": "第31回日本心臓血管麻酔学会 学術大会、教育講演2。オンデマンド配信のみ。配信期間：2026年9月19日～11月25日。",
         "tag": "教育講演",
-        "href": "https://researchmap.jp/nakataka8228/presentations/55017048",
+        "href": "https://www.jscva.org/AnnualMeeting/2026/program/index.html#015",
         "plain": true,
         "highlight": false
       },
@@ -1387,7 +1410,8 @@
         "tag": "AWARD",
         "title": "育成賞［臨床研究部門］",
         "org": "第87回 日本呼吸器学会・日本結核病学会 非結核性抗酸菌症学会 日本サルコイドーシス／肉芽腫性疾患学会 九州支部秋季学術講演会",
-        "desc": "「録音肺音の分離技術解析の透析前後の coarse crackles 変化への臨床的応用」"
+        "desc": "「録音肺音の分離技術解析の透析前後の coarse crackles 変化への臨床的応用」",
+        "href": "https://www.nagasaki-u.ac.jp/ja/news/news3456.html"
       }
     ],
     "funding": [
@@ -1784,6 +1808,30 @@
             "issue": "1",
             "pages": "8883",
             "peerReviewEvidence": "Publisher policy and article type, verified 30 October 2026"
+          },
+          {
+            "href": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202602287578396827",
+            "title": "Clinical researchers in the AI era: working with generative AI",
+            "authorsPre": "",
+            "me": "T. Nakashima",
+            "authorsPost": "",
+            "authorsFull": [
+              "中島誉也"
+            ],
+            "first": true,
+            "coFirst": false,
+            "corresponding": null,
+            "type": "conference_abstract",
+            "articleType": "Published conference abstract",
+            "peerReviewed": null,
+            "abstractReviewed": null,
+            "publicationDate": "2026",
+            "venue": "Cardiovascular Anesthesia 30(Suppl):154 · EL2 (in Japanese)",
+            "volume": "30",
+            "issue": "Suppl",
+            "pages": "154",
+            "originalTitle": "AI時代の臨床研究者の立ち振る舞い（生成AIとどう付き合うか）",
+            "abstractNumber": "EL2"
           }
         ]
       },
@@ -2639,7 +2687,7 @@
         "title": "Benefits and challenges of generative AI assistance in statistical analysis practice",
         "meta": "SAS User Meeting 2026, Day 0 session on statistical analysis in academia. Takaya Nakashima and Shuntaro Sato. SAS Institute Japan headquarters. Listed in the published program.",
         "tag": "SESSION",
-        "href": "https://sas-user2026.ywstat.jp/",
+        "href": "https://sas-user2026.ywstat.jp/program.html",
         "plain": false,
         "highlight": true
       },
@@ -2657,7 +2705,7 @@
         "title": "Clinical researchers in the AI era: working with generative AI",
         "meta": "31st Annual Meeting, Japanese Society of Cardiovascular Anesthesiologists. Educational Lecture 2. On-demand only, September 19–November 25, 2026.",
         "tag": "EDUCATIONAL LECTURE",
-        "href": "https://researchmap.jp/nakataka8228/presentations/55017048",
+        "href": "https://www.jscva.org/AnnualMeeting/2026/program/index.html#015",
         "plain": true,
         "highlight": false
       },
@@ -2827,7 +2875,8 @@
         "tag": "AWARD",
         "title": "Young Investigator Award (Clinical Research)",
         "org": "87th Kyushu Branch Autumn Meeting, Japanese Respiratory Society and affiliated societies",
-        "desc": "Clinical application of separation-technique analysis of recorded lung sounds to coarse crackle changes before and after dialysis"
+        "desc": "Clinical application of separation-technique analysis of recorded lung sounds to coarse crackle changes before and after dialysis",
+        "href": "https://www.nagasaki-u.ac.jp/ja/news/news3456.html"
       }
     ],
     "funding": [

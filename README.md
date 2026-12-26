@@ -48,7 +48,8 @@ python3 scripts/build_cv.py
 - 正式な論文名・演題名は維持し、紹介文とは分けて管理する。
 - 代表研究は研究の問いと解析方法を紹介する。ICM論文の責任著者表示と解析コードは[出版社の記載](https://link.springer.com/article/10.1007/s00134-026-08575-3)、乳酸の研究は[International Heart Journalの原著論文](https://doi.org/10.1536/ihj.23-659)に基づく。
 - 長崎大学の博士号取得日は2026年12月2日。英語の氏名表記は Takaya Nakashima, MD, PhD。海外留学の開始時期・受け入れ先など、未確定の予定は掲載しない。
-- 2026年12月19日時点の査読論文は14件（原著11件、Research Letter・Correspondence 3件）。WebとCVで種類ごとに分け、訂正記事2件、学会抄録10件、プレプリント4件を別に掲載する。これらは査読論文数に含めない。共同筆頭著者4件、責任著者4件。
+- 2026年12月26日時点の査読論文は14件（原著11件、Research Letter・Correspondence 3件）。WebとCVで種類ごとに分け、訂正記事2件、学会抄録11件、プレプリント4件を別に掲載する。これらは査読論文数に含めない。共同筆頭著者4件、責任著者4件。
+- 第31回日本心臓血管麻酔学会の[教育講演2](https://www.jscva.org/AnnualMeeting/2026/program/index.html#015)と[同演題の抄録](https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202602287578396827)は講演欄と学会抄録欄に分けた。抄録の発行年月は年のみ確認できたため、配信開始日を発行日には用いていない。
 
 ## プロフィール写真
 

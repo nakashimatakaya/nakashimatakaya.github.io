@@ -10,6 +10,8 @@ GitHub Pagesで公開する日英の静的サイト。
 - `data/copy.json`：プロフィールなどの紹介文
 - `data/research.json`：日英の代表研究紹介、著者役割、論文・解析コードへのリンク
 - `scripts/build.py`：日英HTMLの生成
+- [DESIGN.md](DESIGN.md)：配色、文字サイズ、画面幅に応じた配置と表示の確認手順
+- `scripts/render.cjs`：日英の表示検査とSNS共有用画像の生成
 - `portrait.jpg`：プロフィール写真（1968×1968px）
 - `portrait.png`：旧URLとの互換用に残す写真
 - `share-ja.jpg`、`share-en.jpg`：SNS共有用のページプレビュー（1200×630px）
@@ -28,7 +30,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 `http://127.0.0.1:8765/`と`/en/`で表示を確認する。生成されたHTMLもコミットし、`main`へpushするとGitHub Pagesから公開される。
 
-本文と業績はJavaScriptがなくても読める。CSS・JavaScriptを変更したときは、`scripts/build.py`の読み込みURLに付けた`v`を更新してから再生成する。
+本文と業績はJavaScriptがなくても読める。CSS、JavaScript、共有画像の変更時は `scripts/build.py` の `ASSET_VERSION` を更新してから再生成する。
 
 CVは`data/content.json`の業績と`data/cv.json`から生成する。`data/cv.json`の`updated_iso`からページ内のCV更新日とPDFリンクの版を生成する。`updated`はPDF内の日付に用いる。
 
@@ -68,6 +70,10 @@ ICMのAuthor’s reply（2026年11月2日、doi:10.1007/s00134-026-08634-9）を
 
 ## 2026年12月12日の更新
 
-日英ともに原著、レター、訂正記事、学会抄録、プレプリントを切り替えられる。検索対象は論文名、著者、掲載誌、掲載年、DOI。検索はブラウザ内で行う。JavaScriptが無効なときや印刷時は全件を表示する。写真に重ねた曲線と点は装飾で、実際の研究データは使用していない。
+日英ともに原著、レター、訂正記事、学会抄録、プレプリントを切り替えられる。検索対象は論文名、著者、掲載誌、掲載年、DOI。検索はブラウザ内で行う。JavaScriptが無効なときや印刷時は全件を表示する。
 
 代表研究の数値は[敗血症性ショック](https://doi.org/10.1007/s00134-026-08575-3)、[アナフィラキシーショック](https://doi.org/10.1186/s44158-026-00464-x)、[乳酸値の経時変化](https://doi.org/10.1536/ihj.23-659)の各原著に基づく。[CHEST Critical Careのレター](https://doi.org/10.1016/j.chstcc.2026.100351)はCrossrefの登録名に統一した。noteのタイトルと公開月は[本人のRSS](https://note.com/nakashima_takaya/rss)で確認した。
+
+## 2026年12月27日の更新
+
+日英のトップページとSNS共有用画像から写真に重ねた点と曲線を削除した。プロフィールの「査読論文」からは `peerReviewed` が真の業績に移動する。年別の講演は最新年を開いて表示する。言語を切り替えると閲覧中の節や選択した論文の分類に移る。検索語はURLに入れない。

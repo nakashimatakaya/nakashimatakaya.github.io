@@ -4,6 +4,14 @@
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#site-nav');
   const motionButton = document.querySelector('.motion-toggle');
+  const header = document.querySelector('.site-header');
+  const language = document.querySelector('.language a');
+  const catalog = document.querySelector('.catalog');
+  const index = catalog.querySelector('.publication-index');
+  const menuLinks = [...navigation.querySelectorAll('a')].map(link => ({
+    link,
+    target: link.hash === '#publications' ? catalog : document.getElementById(link.hash.slice(1))
+  }));
   const progress = document.querySelector('.scroll-progress');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const revealElements = [...document.querySelectorAll('[data-reveal]')];
@@ -30,16 +38,15 @@
       menuButton.focus();
     }
   });
-  window.matchMedia('(min-width: 1181px)').addEventListener('change', event => {
+  window.matchMedia('(min-width: 70em)').addEventListener('change', event => {
     if (event.matches) closeMenu();
   });
-  document.querySelector('.site-header').addEventListener('focusout', event => {
+  header.addEventListener('focusout', event => {
     if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) closeMenu();
   });
-  root.classList.add('js-enabled');
   document.querySelector('.hero-photo img').addEventListener('animationend', event => {
     if (event.animationName === 'portrait-unveil') root.classList.remove('hero-motion');
   });
@@ -80,6 +87,7 @@
     motionButton.querySelector('.motion-label').textContent = reducedMotion.matches
       ? (isEnglish ? 'Motion off' : '動きは停止中') : motionButton.title;
     motionButton.querySelector('[aria-hidden]').textContent = enabled ? 'Ⅱ' : '▷';
+    progress.hidden = !enabled;
     if (!enabled) root.classList.remove('hero-motion');
     observer?.disconnect();
     if (enabled && 'IntersectionObserver' in window) {
@@ -109,10 +117,39 @@
   document.addEventListener('focusin', event => event.target.closest('[data-reveal]')?.classList.add('is-in'));
   configureMotion();
 
+  // The publications index lives inside Research. The last section is often
+  // shorter than the viewport, so it becomes current at the end of the page.
+  let currentLink;
+  function markSection(range) {
+    const threshold = header.offsetHeight + Math.min(150, window.innerHeight / 5);
+    let active = null;
+    for (const item of menuLinks) {
+      const rect = item.target.getBoundingClientRect();
+      const usingFilters = item.target === catalog && index.matches(':focus-within') &&
+        index.getBoundingClientRect().bottom > header.offsetHeight && rect.top < window.innerHeight;
+      if (usingFilters || (rect.top <= threshold && rect.bottom > threshold)) active = item;
+    }
+    if (range > 0 && window.scrollY >= range - 2) active = menuLinks.at(-1);
+    if (active?.link !== currentLink) {
+      currentLink?.removeAttribute('aria-current');
+      currentLink = active?.link;
+      currentLink?.setAttribute('aria-current', 'location');
+    }
+    // Keep the reader's place when switching languages. Never copy search text.
+    const selected = active?.target;
+    const fragment = document.getElementById(location.hash.slice(1));
+    const keepFragment = selected && fragment && selected.contains(fragment) &&
+      (selected === fragment || (fragment.getBoundingClientRect().top < window.innerHeight &&
+        fragment.getBoundingClientRect().bottom > threshold));
+    const filter = selected === catalog && index.querySelector('nav a[aria-current]');
+    const nextHash = filter ? filter.hash : keepFragment ? location.hash : (currentLink?.hash || '');
+    if (language.hash !== nextHash) language.hash = nextHash;
+  }
   let framePending = false;
   function updateProgress() {
     const range = root.scrollHeight - window.innerHeight;
     const fraction = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+    markSection(range);
     progress.style.transform = `scaleX(${fraction})`;
     framePending = false;
   }
@@ -121,48 +158,57 @@
   }
   window.addEventListener('scroll', queueProgress, { passive: true });
   window.addEventListener('resize', queueProgress);
+  index.addEventListener('focusin', queueProgress);
   document.querySelectorAll('details').forEach(element => element.addEventListener('toggle', queueProgress));
+  if ('ResizeObserver' in window) new ResizeObserver(queueProgress).observe(document.body);
   updateProgress();
 
 
   // All citations remain available to readers without JavaScript and in print.
-  const catalog = document.querySelector('.catalog');
-  const index = catalog.querySelector('.publication-index');
   const links = [...index.querySelectorAll('nav a')];
   const search = index.querySelector('input');
+  const picker = index.querySelector('select');
+  const options = [...picker.options];
   const reset = index.querySelector('.reset-search');
   const status = index.querySelector('.query-summary');
   const expand = catalog.querySelector('.more-papers');
   const sections = [...catalog.querySelectorAll('.publications')];
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   const entries = [...catalog.querySelectorAll('.paper')].map(item => ({
-    item,
+    item, reviewed: item.hasAttribute('data-reviewed'),
     category: item.closest('.publications').id,
     words: normalize([item.closest('.publication-group').querySelector('h4').textContent,
       ...[...item.querySelectorAll('.paper-meta span, h5, .authors, .publication-note')].map(n => n.textContent),
       item.querySelector('a').href].join(' '))
   }));
   const pageSize = 4;
-  let type = 'publications';
+  const all = 'publications';
+  const reviewedOnly = 'peer-reviewed';
+  let type = all;
   let expanded = false;
   function renderPapers() {
     const terms = normalize(search.value).split(' ').filter(Boolean);
-    const counts = { publications: 0 };
+    const counts = { [all]: 0, [reviewedOnly]: 0 };
+    const reviewedCounts = {};
     let matched = 0;
-    for (const {item, category, words} of entries) {
+    for (const {item, category, reviewed, words} of entries) {
       const found = terms.every(term => words.includes(term));
       counts[category] = (counts[category] || 0) + Number(found);
-      counts.publications += Number(found);
-      const selected = found && (type === 'publications' || type === category);
+      counts[all] += Number(found);
+      if (found && reviewed) {
+        counts[reviewedOnly]++;
+        reviewedCounts[category] = (reviewedCounts[category] || 0) + 1;
+      }
+      const selected = found && (type === all || (type === reviewedOnly ? reviewed : type === category));
       if (selected) matched++;
-      item.hidden = !selected || (!expanded && !terms.length && matched > pageSize);
+      item.hidden = !selected || (type === all && !expanded && !terms.length && matched > pageSize);
     }
     for (const group of catalog.querySelectorAll('.publication-group')) {
       group.hidden = !group.querySelector('.paper:not([hidden])');
     }
     for (const section of sections) {
       section.hidden = !section.querySelector('.publication-group:not([hidden])');
-      section.querySelector('h3 small').textContent = counts[section.id];
+      section.querySelector('h3 small').textContent = (type === reviewedOnly ? reviewedCounts : counts)[section.id] || 0;
     }
     for (const link of links) {
       const key = link.hash.slice(1);
@@ -170,58 +216,78 @@
       if (type === key) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    status.hidden = !terms.length;
+    for (const option of options) {
+      option.textContent = option.dataset.label + ' (' + counts[option.value] + ')';
+    }
+    picker.value = type;
     reset.hidden = !search.value;
-    status.textContent = matched ? (isEnglish ? matched + (matched === 1 ? ' result' : ' results') : matched + '件見つかりました')
-      : (isEnglish ? 'No results. Try a different search or category.' : '該当する業績はありません。検索語か種類を変えてください。');
-    expand.hidden = terms.length > 0 || matched <= pageSize;
+    status.textContent = '';
+    if (!matched) {
+      status.textContent = isEnglish ? 'No results. Try a different search or category.' : '該当する業績はありません。検索語か種類を変えてください。';
+    } else if (type === reviewedOnly && !terms.length) {
+      const originals = reviewedCounts.papers || 0;
+      const letters = reviewedCounts.letters || 0;
+      status.textContent = isEnglish
+        ? originals + (originals === 1 ? ' original article' : ' original articles') + ' and ' +
+          letters + (letters === 1 ? ' letter' : ' letters')
+        : '査読論文' + matched + '件（原著' + originals + '件、レター' + letters + '件）';
+    } else if (terms.length || type !== all) {
+      status.textContent = isEnglish ? matched + (matched === 1 ? ' result' : ' results') : matched + '件を表示';
+    }
+    expand.hidden = type !== all || terms.length > 0 || matched <= pageSize;
     expand.setAttribute('aria-expanded', String(expanded));
     expand.textContent = expanded ? (isEnglish ? 'Show fewer' : '表示を減らす')
       : (isEnglish ? 'Show all ' + matched : '全' + matched + '件を見る');
     queueProgress();
   }
-  index.querySelector('.search-box').hidden = false;
-  index.querySelector('.all-types').hidden = false;
+  index.querySelector('.search-tools').hidden = false;
+  for (const link of links) link.parentElement.hidden = false;
   search.addEventListener('input', () => { expanded = false; renderPapers(); });
   reset.addEventListener('click', () => { search.value = ''; expanded = false; renderPapers(); search.focus(); });
   expand.addEventListener('click', () => {
-    const firstNew = entries.find(({item, category}) => item.hidden && (type === 'publications' || category === type))?.item;
+    const firstNew = entries.find(({item}) => item.hidden)?.item;
     expanded = !expanded;
     renderPapers();
     if (!expanded) { index.scrollIntoView(); search.focus({preventScroll:true}); }
     else if (firstNew && !firstNew.hidden) firstNew.querySelector('a').focus({preventScroll:true});
   });
+  function chooseType(key) {
+    if (location.hash !== '#' + key) history.pushState(null, '', '#' + key);
+    type = key;
+    expanded = false;
+    renderPapers();
+  }
+  picker.addEventListener('change', () => chooseType(picker.value));
   for (const link of links) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       event.preventDefault();
-      type = link.hash.slice(1);
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      expanded = false;
-      renderPapers();
+      chooseType(link.hash.slice(1));
     });
   }
   function selectPaperAnchor() {
     const found = links.find(link => link.hash === location.hash);
     if (!found) return;
-    if (type !== found.hash.slice(1)) {
-      type = found.hash.slice(1);
+    const key = found.hash.slice(1);
+    if (type !== key) {
+      type = key;
       search.value = '';
       expanded = false;
       renderPapers();
     }
-    if (type !== 'publications') requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
+    if (type !== all) requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
   }
   window.addEventListener('hashchange', selectPaperAnchor);
-  // A native fragment jump can run after deferred scripts, when fonts finish loading.
-  window.addEventListener('load', () => {
-    if (type !== 'publications' && location.hash === '#' + type) {
-      requestAnimationFrame(() => index.scrollIntoView({behavior: 'instant'}));
-    }
-  }, {once:true});
-  document.querySelectorAll('a[href="#publications"]').forEach(link => {
-    if (!index.contains(link)) link.addEventListener('click', () => {
-      type = 'publications'; search.value = ''; expanded = false; renderPapers();
+  // A native fragment jump can run after deferred scripts when fonts finish loading.
+  window.addEventListener('load', selectPaperAnchor, {once:true});
+  document.querySelectorAll('a[href="#publications"], a[href="#peer-reviewed"]').forEach(link => {
+    if (index.contains(link)) return;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      type = link.hash.slice(1);
+      search.value = '';
+      expanded = false;
+      renderPapers();
     });
   });
   renderPapers();

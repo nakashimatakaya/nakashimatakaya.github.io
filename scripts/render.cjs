@@ -1,6 +1,7 @@
 // Render only the generated files in this checkout, in an isolated headless process.
 // Run after scripts/build.py. Pass --share to rebuild both social preview images.
-const { chromium } = require('playwright-core');
+const playwright = require('playwright-core');
+const engine = process.env.PREVIEW_ENGINE || 'chromium';
 const { mkdir, readFile } = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -8,24 +9,23 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const share = process.argv.includes('--share');
 const out = path.resolve(process.env.PREVIEW_DIR || path.join(root, '..', 'portfolio-preview'));
-const widths = [320, 360, 375, 383, 384, 390, 430, 599, 600, 768, 839, 840, 959, 960, 1024, 1119, 1120, 1200, 1440, 1920];
+const widths = [320, 360, 375, 383, 384, 390, 412, 430, 540, 599, 600, 640, 768, 820, 839, 840, 912, 959, 960, 1024, 1119, 1120, 1200, 1280, 1366, 1440, 1600, 1920];
 const photoStyle = `
-  body { height: 630px; overflow: hidden; border-bottom: 8px solid var(--wine) }
-  .site-header { position: absolute; top: 74px; left: 76px; border: none }
-  .header-inner { min-height: 0; width: auto }
-  .brand span, #site-nav, .language, .menu-toggle, .hero-links, .hero-lead,
+  body { height: 630px; overflow: hidden; background: var(--pine) }
+  .site-header { position: absolute; top: 78px; left: 62px }
+  .header-inner { min-height: 0; width: auto; border: 0 }
+  #site-nav, .language, .menu-toggle, .hero-links, .hero-lead,
   .news, .section, .site-footer, .contact-section, .scroll-progress { display: none !important }
-  .brand img { width: 48px; height: 48px }
-  .hero-inner { width: 1048px; margin: 0 auto; padding: 0; height: 622px; grid-template-columns: 600px 448px; gap: 0 }
-  .hero-photo { width: 432px }
-  .hero-copy { padding-top: 124px }
-  .hero .eyebrow { position: absolute; top: 85px; left: 144px; margin: 0; font-size: 17px }
-  .hero h1 { font-size: 86px }
-  html:lang(en) .hero h1 { font-size: 76px }
-  .hero-name { font-size: 36px; margin-top: 36px }
-  .hero-name span { font-size: 22px }
-  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--muted); font-size: 22px; margin-top: 4px }
+  .brand img { width: 50px; height: 50px }
+  .hero-inner { width: 1076px; margin: 0 auto; padding: 0; height: 630px; grid-template-columns: 620px 456px }
+  .hero-copy { padding: 103px 0 0 }
+  .hero .eyebrow { position: absolute; top: 89px; left: 136px; margin: 0; font-size: 17px }
+  .name-roman { font-size: 115px }
+  .signature { font-size: 34px; margin-top: 24px }
+  .degrees { font-size: 22px }
+  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--mist); font-size: 23px; margin-top: 14px }
   html:lang(ja) .hero-copy::after { content: "長崎大学病院" }
+  .motto { font-size: 20px }
 `;
 
 async function render(page, lang) {
@@ -41,7 +41,7 @@ async function render(page, lang) {
     assert.ok(await page.evaluate(() => {
       const photo = document.querySelector('.hero-photo img');
       const name = document.querySelector('.hero-name');
-      return Array.from(document.fonts).some(face => face.family.includes('Source Serif') && face.status === 'loaded') &&
+      return Array.from(document.fonts).filter(face => face.family.includes('Newsreader') && face.status === 'loaded').length === 2 &&
         photo.naturalWidth === 1968 && photo.getBoundingClientRect().bottom < innerHeight &&
         name.getBoundingClientRect().bottom < innerHeight - 60;
     }), 'Check the portrait, typeface and text placement before exporting');
@@ -65,8 +65,9 @@ async function render(page, lang) {
     counts: [totals.length, totals.filter(p => p.peerReviewed).length, data.talks.length, data.teaching.length]
   });
   const issues = [];
-  for (const width of widths) {
-    const height = width < 600 ? 844 : 920;
+  const screens = widths.map(width => [width, width < 600 ? 844 : 920]);
+  screens.push([320,568], [375,667], [390,730], [820,410]);
+  for (const [width, height] of screens) {
     await page.setViewportSize({ width, height });
     const failures = await page.evaluate(async () => {
       await document.fonts.ready;
@@ -81,9 +82,16 @@ async function render(page, lang) {
       if (language.getBoundingClientRect().height > 45) bad.push('language wrap');
       if (rect('header').height > 90) bad.push('tall header');
       if (document.querySelector('.hero-photo img').width > 500) bad.push('portrait width');
-      const heading = rect('.hero h1');
+      const heading = rect('.name-roman');
+      if (rect('.motto').left < rect('.hero-photo img').right + 3) bad.push('caption overlap');
+      const lines = [...document.querySelectorAll('.hero-line')];
+      if (lines.some(line => line.offsetHeight > 1.3 * parseFloat(getComputedStyle(line).fontSize))) bad.push('wrapped name');
+      if (rect('.signature').top < heading.bottom - 1) bad.push('signature overlap');
       const image = rect('.hero-photo');
+      if (rect('.motto').bottom > rect('.hero-photo img').bottom + 2) bad.push('caption overflow');
+      if (innerWidth >= 960 && innerHeight >= 704 && rect('.publication-tools').height + rect('header').height + 20 > innerHeight) bad.push('filters clipped');
       if (heading.right > image.left + 1 && heading.bottom > image.top && heading.top < image.bottom) bad.push('headline overlap');
+      if (innerWidth >= 960 && Math.abs(rect('.publication-tools').top - rect('.publication-body').top) > 1) bad.push('index columns');
       for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-line,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
         if (e.clientWidth && e.scrollWidth > e.clientWidth + 2) bad.push('overflow ' + (e.id || e.className || e.tagName));
       }
@@ -93,8 +101,8 @@ async function render(page, lang) {
       }
       return bad;
     });
-    if (failures.length) issues.push({ width, failures });
-    if ([320,390,600,768,840,1120,1440].includes(width)) {
+    if (failures.length) issues.push({ width, height, failures });
+    if ([320,390,600,768,840,1120,1440].includes(width) && height >= 844) {
       await page.screenshot({ path: path.join(out, lang + '-' + width + '.jpg'), quality: 94 });
     }
   }
@@ -114,13 +122,14 @@ async function render(page, lang) {
       [...document.querySelectorAll('.paper:not([hidden]) h5 a')].map(a => a.getAttribute('href')).sort());
     assert.deepEqual(visible, expected, lang + ' #' + key);
   }
-  console.log(lang, widths.length + ' widths', sizes, issues);
+  console.log(lang, widths.length + ' widths, ' + screens.length + ' viewports', sizes, issues);
   if (issues.length) process.exitCode = 1;
 }
 
 (async () => {
   if (!share) await mkdir(out, { recursive: true });
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  assert.ok(['chromium', 'webkit', 'firefox'].includes(engine), 'Unknown PREVIEW_ENGINE');
+  const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chrome', headless: true } : { headless: true });
   try {
     for (const lang of ['ja','en']) {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce', locale: lang });

@@ -10,7 +10,7 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261227'
+ASSET_VERSION='20261227b'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
@@ -28,7 +28,7 @@ def icon(name):
 def link(url,label,cls='text-link'):
  return f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{label}{icon("external")}</a>'
 def section_head(n,label,title,intro='',extra=''):
- eyebrow = '' if label.lower()==title.lower() else f'<span class="eyebrow" lang="en">{label}</span>'
+ eyebrow = '' if text_lang(title)=="en" else f'<span class="eyebrow" lang="en">{esc(label.title())}</span>'
  lead = f'<p class="section-intro">{esc(intro)}</p>' if intro else ''
  return (f'<div class="section-head" data-reveal><div class="section-heading">'
          f'<div class="section-rail" aria-hidden="true"><span class="section-number">{n}</span>{eyebrow}</div>'
@@ -85,10 +85,10 @@ def publication_groups(rows,lang):
  groups={}
  for year,item in rows: groups.setdefault(year,[]).append(item)
  return ''.join(f'<div class="publication-group"><h4 class="publication-year">{esc(year)}</h4><ol class="paper-list">'+''.join(paper(p,lang) for p in items)+'</ol></div>' for year,items in groups.items())
-def selected_study(x,lang,is_first):
+def selected_study(x,lang):
  label='原著論文' if lang=='ja' else 'Read the paper'
  code_link=link(x['code'],'解析コード' if lang=='ja' else 'Analysis code') if x.get('code') else ''
- return f'''<details class="selected-study"{" open" if is_first else ""}>
+ return f'''<details class="selected-study">
  <summary><span class="study-citation" lang="en">{esc(x["journal"])} <small lang="{lang}">{esc(x["year"])} · {esc(x["role"])}</small></span>
  <span class="study-title">{esc(x["title"])}</span><span class="plus" aria-hidden="true"></span></summary>
  <div class="study-summary"><p>{esc(x["body"])}</p><p class="study-methods">{esc(x["methods"])}</p><div class="study-links">{link(x["href"],label)}{code_link}</div></div></details>'''
@@ -102,12 +102,17 @@ for lang in ['ja','en']:
  papers=[(y,p) for y,p in all_papers if p.get('peerReviewed')]
  nav=[('profile','Profile' if en else 'プロフィール'),('research','Research' if en else '研究'),('publications','Publications' if en else '論文'),('writing','Writing' if en else '執筆・発信'),('talks','Talks' if en else '講演'),('teaching','Teaching' if en else '教育')]
  title=f'{ENGLISH_NAME} | Anesthesiology, critical care and biostatistics' if en else f"中島誉也（{CV['honorific_suffix']}） | 臨床と統計の橋渡しを。"
- hero='<span class="hero-line">Clinical care.</span><span class="hero-line"><em>Statistical thinking.</em></span>' if en else '<span class="hero-line">臨床と統計の</span><span class="hero-line"><em>橋渡し</em>を。</span>'
+ motto='Clinical care. Statistical thinking.' if en else '臨床と統計の橋渡しを。'
  hreflang='/en/' if en else '/'
  switch = (f'<a href="../" lang="ja" hreflang="ja" aria-label="日本語で読む">{icon("globe")}日本語</a>' if en
            else f'<a href="./en/" lang="en" hreflang="en">{icon("globe")}English</a>')
  news=d['news']
- author='中島 誉也' if not en else 'Takaya Nakashima'
+ # Keep short Japanese phrases together where a line break would split the term.
+ lead_text=esc(cp['heroLead'])
+ if not en:
+  for phrase in ('長崎大学病院の','麻酔科医','生物統計家です。','敗血症の','治療を','始めるタイミングや、','手術前後の','患者さんの経過を','研究しています。'):
+   lead_text=lead_text.replace(phrase, f'<span>{phrase}</span>')
+ profile_intro=esc(cp['profileIntro']) if en else ''.join(f'<span>{esc(x)}</span>' for x in re.findall('[^。]+。?', cp['profileIntro']))
  profile_meta=[('所属','長崎大学病院 臨床研究センター 助手','麻酔集中治療部'),('学位','博士（医学）長崎大学','医歯薬学総合研究科 医療科学専攻、2026年12月2日取得'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Research Associate, Clinical Research Center · Anesthesiology and Intensive Care Medicine'),('Doctoral degree','PhD','Graduate School of Biomedical Sciences, Nagasaki University, December 2, 2026'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
  number_label='Researcher number' if en else '研究者番号'
  profile_meta.append(('e-Rad',f"{number_label} {CV['erad_researcher_number']}",''))
@@ -141,16 +146,17 @@ for lang in ['ja','en']:
   body=publication_groups(rows,lang)
   publication_blocks.append(f'<section class="publications" id="{anchor}" aria-labelledby="{anchor}-title"><div class="publication-heading"><h3 id="{anchor}-title">{esc(heading)} <small>{len(rows)}</small></h3></div>{body}</section>')
  publications_html=''.join(publication_blocks)
- placeholder='Title, journal, author, year or DOI' if en else '論文名、雑誌名、著者名、年、DOIで検索'
+ search_label='Title, journal, author, year or DOI' if en else '論文名、雑誌名、著者名、年、DOIで検索'
+ placeholder='Title, author, DOI…' if en else '論文名、著者名、DOIなど'
  filter_label='Publication type' if en else '業績の種類'
  publication_links=''.join(
   f'<li{" hidden" if key in ("publications","peer-reviewed") else ""}><a href="#{key}"><span>{esc(name)}</span>'
   f'<span class="index-count">{count}</span></a></li>' for key,name,count in filters)
  publication_options=''.join(f'<option value="{key}" data-label="{esc(name)}">{esc(name)} ({count})</option>' for key,name,count in filters)
- publication_index=f'''<div class="publication-index" id="publications">
-  <div class="index-heading"><h3 id="pub-index-title">{"研究業績" if not en else "Publications"}</h3>{link(SCHOLAR, "Google Scholar", "index-source")}</div>
+ publication_index=f'''<div class="publication-index" id="publications"><div class="publication-tools">
+  <div class="index-heading"><h3 id="pub-index-title">{"論文・抄録" if not en else "Publications"}</h3>{link(SCHOLAR, "Google Scholar", "index-source")}</div>
   <div class="search-tools" hidden>
-   <div class="search-box"><label for="paper-query" class="visually-hidden">{placeholder}</label>
+   <div class="search-box"><label for="paper-query" class="visually-hidden">{search_label}</label>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input type="search" id="paper-query" placeholder="{placeholder}" spellcheck="false" autocomplete="off" aria-controls="publication-results">
     <button type="button" class="reset-search" hidden>{"Clear" if en else "クリア"}</button>
@@ -160,7 +166,7 @@ for lang in ['ja','en']:
    </label>
   </div>
   <nav aria-label="{filter_label}"><ul>{publication_links}</ul></nav>
-  <div class="query-summary" role="status"></div>
+ </div>
  </div>'''
  review_heading='学術誌の査読' if not en else 'Peer review service'
  review_items=''.join(f'<li>{esc(x["journal"])} <span>{esc(x["years"])}</span></li>' for x in CV.get('peer_review_service',[]))
@@ -198,12 +204,11 @@ for lang in ['ja','en']:
 <meta name="twitter:creator" content="@naka_takaya">
 <meta name="twitter:image" content="https://nakashimatakaya.github.io/share-{lang}.jpg?v={ASSET_VERSION}">
 <meta name="twitter:image:alt" content="{'Takaya Nakashima, MD, PhD, Nagasaki University Hospital' if en else '長崎大学病院の麻酔科医・生物統計家 中島誉也'}">
-<meta name="theme-color" content="#fbf8f2">
-<link rel="icon" href="{base}favicon.svg?v=20261212" type="image/svg+xml">
+<meta name="theme-color" content="#102f30">
+<link rel="icon" href="{base}favicon.svg?v={ASSET_VERSION}" type="image/svg+xml">
 <link rel="preload" href="{base}portrait.jpg" as="image" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@500;600&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="preload" href="{base}fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}fonts/newsreader-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}style.css?v={ASSET_VERSION}">
 <script defer src="{base}site.js?v={ASSET_VERSION}" onerror="document.documentElement.classList.remove('js-enabled')"></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'Person','name':'中島誉也','alternateName':'Takaya Nakashima','honorificSuffix':CV['honorific_suffix'],'jobTitle':'Anesthesiologist and Biostatistician','url':'https://nakashimatakaya.github.io/','image':'https://nakashimatakaya.github.io/portrait.jpg','worksFor':{'@type':'Organization','name':'Nagasaki University Hospital'},'sameAs':[url for _,url in SOCIALS]},ensure_ascii=False)}</script>
@@ -213,7 +218,7 @@ for lang in ['ja','en']:
 <a class="skip-link" href="#main">{'本文へ' if not en else 'Skip to content'}</a>
 <header class="site-header">
  <div class="header-inner">
-  <a class="brand" href="#top" lang="en"><img src="{base}favicon.svg?v=20261212" width="43" height="43" alt=""><span>Takaya Nakashima</span></a>
+  <a class="brand" href="#top" aria-label="{'Takaya Nakashima, home' if en else '中島誉也 トップへ'}"><img src="{base}favicon.svg?v={ASSET_VERSION}" width="48" height="48" alt=""></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span>{'メニュー' if not en else 'Menu'}</span><i aria-hidden="true"></i></button>
   <nav id="site-nav" aria-label="{'メインナビゲーション' if not en else 'Main navigation'}">{''.join(f'<a href="#{a}">{b}</a>' for a,b in nav)}<a class="nav-contact" href="#contact">{'お問い合わせ' if not en else 'Contact'}</a></nav>
   <nav class="language" aria-label="Language">{switch}</nav>
@@ -224,12 +229,17 @@ for lang in ['ja','en']:
  <div class="hero-inner container">
   <div class="hero-copy">
    <p class="eyebrow" lang="en">Anesthesiology <span>&amp;</span> Biostatistics</p>
-   <h1>{hero}</h1>
-   <p class="hero-name">{author}<span lang="en">{esc(CV["honorific_suffix"])}</span></p>
-   <p class="hero-lead">{esc(cp['heroLead'])}</p>
+   <h1 class="hero-name">
+    <span class="name-roman" lang="en"><span class="hero-line">Takaya</span> <span class="hero-line">Nakashima</span></span>
+    <span class="signature"><span lang="ja">中島 誉也</span><span class="degrees" lang="en">{esc(CV["honorific_suffix"])}</span></span>
+   </h1>
+   <p class="hero-lead">{lead_text}</p>
    <div class="hero-links"><a class="button" href="#selected-research">{'代表研究を見る' if not en else 'Selected research'}{icon("down")}</a><a class="quiet-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">{'英文CV' if not en else 'CV'} <small>PDF</small>{icon("external")}</a></div>
   </div>
-  <div class="hero-photo"><img src="{base}portrait.jpg" alt="{'中島誉也のポートレート' if not en else 'Portrait of Takaya Nakashima'}" width="1968" height="1968" fetchpriority="high"></div>
+  <div class="portrait-spread">
+   <div class="hero-photo"><img src="{base}portrait.jpg" alt="{'中島誉也のポートレート' if not en else 'Portrait of Takaya Nakashima'}" width="1968" height="1968" fetchpriority="high"></div>
+   <p class="motto">{motto}</p>
+  </div>
  </div>
 </section>
 <aside class="news"><a class="container" href="{esc(news['href'])}" target="_blank" rel="noopener noreferrer">
@@ -238,20 +248,23 @@ for lang in ['ja','en']:
 </a></aside>
 <section class="section container" id="profile">
  {section_head('01','PROFILE','プロフィール' if not en else 'About me',extra=profile_index)}
- <div class="profile-grid"><div class="profile-copy"><h3>{esc(ENGLISH_NAME) if en else author}<span lang="{'ja' if en else 'en'}">{esc(ENGLISH_NAME) if not en else author}</span></h3><p>{esc(cp['profileIntro'])}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link(RESEARCHGATE,'ResearchGate')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF){icon("external")}</a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
+ <div class="profile-grid"><div class="profile-copy"><p>{profile_intro}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link(RESEARCHGATE,'ResearchGate')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF){icon("external")}</a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
  <details class="disclosure profile-details" id="awards"><summary><span>{'受賞・所属学会' if not en else 'Awards & memberships'}</span><span aria-hidden="true" class="plus"></span></summary><div class="award-grid"><ol class="award-list">{awards}</ol><div><h3>{'所属学会' if not en else 'Memberships'}</h3><ul class="society-list">{societies}</ul></div></div></details>
  <details class="disclosure" id="funding"><summary><span>{'研究助成' if not en else 'Research funding'}</span><span aria-hidden="true" class="plus"></span></summary><ol class="record-list">{''.join(record(x,lang,'funding') for x in d['funding'])}</ol></details>
 </section>
 <section class="section research-section" id="research"><div class="container">
  {section_head('02','RESEARCH','研究と論文' if not en else 'Research & publications',cp['researchIntro'])}
- <div class="selected-research" id="selected-research"><div class="subsection-head"><h3>{'代表研究' if not en else 'Selected research'}</h3><a class="jump" href="#publications">{"Find a publication" if en else "論文を探す"}{icon("down")}</a></div>{''.join(selected_study(x,lang,i==0) for i,x in enumerate(R[lang]['items']))}</div>
+ <div class="selected-research" id="selected-research"><div class="subsection-head"><h3>{'代表研究' if not en else 'Selected research'}</h3><a class="jump" href="#publications">{"Find a publication" if en else "論文を探す"}{icon("down")}</a></div>{''.join(selected_study(x,lang) for x in R[lang]['items'])}</div>
  <details class="disclosure methods"><summary><span>{'研究領域と解析方法' if not en else 'Research focus & methods'}</span><span class="plus" aria-hidden="true"></span></summary>
  <div class="research-themes">{themes}</div>
  <div class="keyword-area"><h3>{"Research keywords" if en else "研究キーワード"}</h3><ul>{keywords}</ul></div></details>
- <div class="catalog" id="peer-reviewed">
+ <div class="catalog" id="peer-reviewed" role="region" aria-labelledby="pub-index-title">
  {publication_index}
- <div id="publication-results">{publications_html}</div>
- <button type="button" class="more-papers" aria-controls="publication-results" hidden></button>
+ <div class="publication-body">
+  <div class="query-summary" role="status"></div>
+  <div id="publication-results">{publications_html}</div>
+  <button type="button" class="more-papers" aria-controls="publication-results" hidden></button>
+ </div>
  </div>
  <details class="disclosure" id="works"><summary><span>{'開発・制作' if not en else 'Tools & applications'}</span><span aria-hidden="true" class="plus"></span></summary><div class="work-grid">{works}</div></details>
 </div></section>
@@ -268,7 +281,7 @@ for lang in ['ja','en']:
  {section_head('05','TEACHING','担当授業・講座' if not en else 'Teaching',cp['teachingIntro'])}
  <ol class="record-list teaching-list">{''.join(record(x,lang,'teaching') for x in d['teaching'])}</ol>{service_html}
 </section>
-<section class="contact-section" id="contact"><div class="container contact-grid" data-reveal><div><p class="eyebrow" lang="en">CONTACT</p><h2>{'共同研究・講演のご相談' if not en else 'Get in touch'}</h2><p>{esc(cp['contactBody'])}</p></div><div class="contact-links"><a class="email" href="mailto:takaya.nakashima@nagasaki-u.ac.jp">takaya.nakashima<span>@nagasaki-u.ac.jp</span>{icon("external")}</a><div class="inline-links">{for_socials}</div></div></div></section>
+<section class="contact-section" id="contact"><div class="container contact-grid" data-reveal><div><p class="contact-label" lang="en">Contact</p><h2>{'共同研究・講演のご相談' if not en else 'Get in touch'}</h2><p>{esc(cp['contactBody'])}</p></div><div class="contact-links"><a class="email" href="mailto:takaya.nakashima@nagasaki-u.ac.jp">takaya.nakashima<span>@nagasaki-u.ac.jp</span>{icon("external")}</a><div class="inline-links">{for_socials}</div></div></div></section>
 </main>
 <footer class="container site-footer"><span class="footer-name" lang="en">Nagasaki, Japan</span><button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="motion-label">{"Motion" if en else "動き"}</span></button><p>© 2026 Takaya Nakashima</p><a href="#top">{'ページ上部へ' if not en else 'Back to top'}{icon("up")}</a></footer>
 </body>

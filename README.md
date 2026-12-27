@@ -13,6 +13,7 @@ GitHub Pagesで公開する日英の静的サイト。
 - [DESIGN.md](DESIGN.md)：配色、文字サイズ、画面幅に応じた配置と表示の確認手順
 - `scripts/render.cjs`：日英の表示検査とSNS共有用画像の生成
 - `portrait.jpg`：プロフィール写真（1968×1968px）
+- `fonts/`：NewsreaderとDM Sansの欧文フォントと利用許諾文
 - `portrait.png`：旧URLとの互換用に残す写真
 - `share-ja.jpg`、`share-en.jpg`：SNS共有用のページプレビュー（1200×630px）
 - `Takaya_Nakashima_CV.pdf`：ダウンロード用CV
@@ -59,7 +60,9 @@ python3 scripts/build_cv.py
 
 ## 表示と動き
 
-2026年10月30日、Claude Opus 5.5のデザイン提案をもとに共通CSSを更新。暖色の紙色、バーガンディの見出し、オレンジのリンクを使用する。本文はPCで18px、スマートフォンで17px。論文は年別に掲載する。
+2026年12月27日に日英のデザインを更新した。トップページは深い青緑にアイボリーの文字、本文は明るい背景に濃い文字を使う。本文の文字サイズはPCで18px、スマートフォンで17px。論文は種類と年で分け、PCでは一覧の左側に検索欄を置く。
+
+欧文フォントはFontsourceの `@fontsource-variable/newsreader`（6.0.1）と `@fontsource-variable/dm-sans`（6.0.0）から配布用のWOFF2ファイルを同梱した。利用許諾は[Newsreader](fonts/newsreader-OFL.txt)と[DM Sans](fonts/dm-sans-OFL.txt)を参照。
 
 見出しや写真の登場は1回だけ。フッターの停止ボタンと端末の「視差効果を減らす」設定に対応し、停止状態をブラウザーに保存する。JavaScriptが無効でも本文とナビゲーションを表示する。写真そのものは加工していない。
 

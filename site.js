@@ -170,7 +170,7 @@
   const picker = index.querySelector('select');
   const options = [...picker.options];
   const reset = index.querySelector('.reset-search');
-  const status = index.querySelector('.query-summary');
+  const status = catalog.querySelector('.query-summary');
   const expand = catalog.querySelector('.more-papers');
   const sections = [...catalog.querySelectorAll('.publications')];
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -231,7 +231,10 @@
         ? originals + (originals === 1 ? ' original article' : ' original articles') + ' and ' +
           letters + (letters === 1 ? ' letter' : ' letters')
         : '査読論文' + matched + '件（原著' + originals + '件、レター' + letters + '件）';
-    } else if (terms.length || type !== all) {
+    } else if (type === all && !terms.length && !expanded && matched > pageSize) {
+      status.textContent = isEnglish ? 'Showing ' + pageSize + ' of ' + matched
+        : '全' + matched + '件のうち' + pageSize + '件を表示';
+    } else {
       status.textContent = isEnglish ? matched + (matched === 1 ? ' result' : ' results') : matched + '件を表示';
     }
     expand.hidden = type !== all || terms.length > 0 || matched <= pageSize;
@@ -242,8 +245,15 @@
   }
   index.querySelector('.search-tools').hidden = false;
   for (const link of links) link.parentElement.hidden = false;
-  search.addEventListener('input', () => { expanded = false; renderPapers(); });
-  reset.addEventListener('click', () => { search.value = ''; expanded = false; renderPapers(); search.focus(); });
+  // Filtering from the sticky index should bring the first match back into view.
+  function refreshFromIndex() {
+    const above = index.getBoundingClientRect().top < header.getBoundingClientRect().bottom;
+    expanded = false;
+    renderPapers();
+    if (above) index.scrollIntoView({ behavior: 'instant' });
+  }
+  search.addEventListener('input', refreshFromIndex);
+  reset.addEventListener('click', () => { search.value = ''; refreshFromIndex(); search.focus({ preventScroll: true }); });
   expand.addEventListener('click', () => {
     const firstNew = entries.find(({item}) => item.hidden)?.item;
     expanded = !expanded;
@@ -254,8 +264,7 @@
   function chooseType(key) {
     if (location.hash !== '#' + key) history.pushState(null, '', '#' + key);
     type = key;
-    expanded = false;
-    renderPapers();
+    refreshFromIndex();
   }
   picker.addEventListener('change', () => chooseType(picker.value));
   for (const link of links) {
@@ -275,7 +284,7 @@
       expanded = false;
       renderPapers();
     }
-    if (type !== all) requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
+    requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
   }
   window.addEventListener('hashchange', selectPaperAnchor);
   // A native fragment jump can run after deferred scripts when fonts finish loading.

@@ -18,13 +18,14 @@ const photoStyle = `
   .news, .section, .site-footer, .contact-section, .scroll-progress { display: none !important }
   .brand img { width: 50px; height: 50px }
   .hero-inner { width: 1076px; margin: 0 auto; padding: 0; height: 630px; grid-template-columns: 620px 456px }
-  .hero-copy { padding: 103px 0 0 }
-  .hero .eyebrow { position: absolute; top: 89px; left: 136px; margin: 0; font-size: 17px }
-  .name-roman { font-size: 115px }
-  .signature { font-size: 34px; margin-top: 24px }
-  .degrees { font-size: 22px }
-  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--mist); font-size: 23px; margin-top: 14px }
-  html:lang(ja) .hero-copy::after { content: "長崎大学病院" }
+  .hero-copy { padding: 75px 20px 0 0 }
+  .hero .eyebrow { font-size: 17px; margin-bottom: 24px }
+  .hero-name { font-size: 94px }
+  .degrees { font-size: 24px }
+  .specialty { font-size: 79px }
+  .byline { font-size: 27px; margin-top: 25px }
+  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--mist); font-size: 23px; margin-top: 6px }
+  html:lang(ja) .hero-copy::after { content: "長崎大学病院"; margin-top: 18px; font-size: 26px; letter-spacing: .07em }
   .motto { font-size: 20px }
 `;
 
@@ -32,6 +33,17 @@ async function render(page, lang) {
   const source = path.join(root, lang === 'en' ? 'en/index.html' : 'index.html');
   const url = pathToFileURL(source).href;
   await page.goto(url);
+  const title = page.locator('h1');
+  assert.equal(await title.count(), 1);
+  const heading = (await title.textContent()).trim().replace(/\s+/g, ' ');
+  assert.doesNotMatch(heading, /Takaya|Nakashima/i);
+  if (lang === 'ja') {
+    assert.match(heading, /^中島 誉也 /);
+    assert.doesNotMatch(await page.locator('.hero').textContent(), /Takaya|Nakashima/i);
+  } else {
+    assert.equal(heading, 'Anesthesiology & Biostatistics');
+    assert.match(await page.locator('.byline').textContent(), /^Takaya Nakashima, /);
+  }
   if (share) await page.addStyleTag({ content: photoStyle });
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -40,10 +52,12 @@ async function render(page, lang) {
   if (share) {
     assert.ok(await page.evaluate(() => {
       const photo = document.querySelector('.hero-photo img');
-      const name = document.querySelector('.hero-name');
+      const header = document.querySelector('.hero-heading');
       return Array.from(document.fonts).filter(face => face.family.includes('Newsreader') && face.status === 'loaded').length === 2 &&
         photo.naturalWidth === 1968 && photo.getBoundingClientRect().bottom < innerHeight &&
-        name.getBoundingClientRect().bottom < innerHeight - 60;
+        header.scrollWidth <= header.clientWidth + 1 &&
+        header.getBoundingClientRect().top > document.querySelector('.brand').getBoundingClientRect().bottom &&
+        header.getBoundingClientRect().bottom < innerHeight - 85;
     }), 'Check the portrait, typeface and text placement before exporting');
     await page.screenshot({ path: path.join(root, 'share-' + lang + '.jpg'), quality: 95 });
     return;
@@ -82,17 +96,19 @@ async function render(page, lang) {
       if (language.getBoundingClientRect().height > 45) bad.push('language wrap');
       if (rect('header').height > 90) bad.push('tall header');
       if (document.querySelector('.hero-photo img').width > 500) bad.push('portrait width');
-      const heading = rect('.name-roman');
+      const heading = rect('.hero-heading');
       if (rect('.motto').left < rect('.hero-photo img').right + 3) bad.push('caption overlap');
-      const lines = [...document.querySelectorAll('.hero-line')];
-      if (lines.some(line => line.offsetHeight > 1.3 * parseFloat(getComputedStyle(line).fontSize))) bad.push('wrapped name');
-      if (rect('.signature').top < heading.bottom - 1) bad.push('signature overlap');
+      const lines = [...document.querySelectorAll('.specialty span, .hero-name span, .byline')];
+      if (lines.some(line => line.offsetHeight > parseFloat(getComputedStyle(line).lineHeight) + 1)) bad.push('wrapped heading');
+      if (document.querySelector('.hero-name') && rect('.degrees').top > rect('.hero-name span').bottom) bad.push('wrapped degree');
+      if (document.querySelector('.byline') && rect('.byline').top < rect('h1').bottom) bad.push('byline overlap');
+      if (heading.bottom > rect('.hero-lead').top) bad.push('intro overlap');
       const image = rect('.hero-photo');
       if (rect('.motto').bottom > rect('.hero-photo img').bottom + 2) bad.push('caption overflow');
       if (innerWidth >= 960 && innerHeight >= 704 && rect('.publication-tools').height + rect('header').height + 20 > innerHeight) bad.push('filters clipped');
       if (heading.right > image.left + 1 && heading.bottom > image.top && heading.top < image.bottom) bad.push('headline overlap');
       if (innerWidth >= 960 && Math.abs(rect('.publication-tools').top - rect('.publication-body').top) > 1) bad.push('index columns');
-      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-line,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
+      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
         if (e.clientWidth && e.scrollWidth > e.clientWidth + 2) bad.push('overflow ' + (e.id || e.className || e.tagName));
       }
       for (const e of document.querySelectorAll('.language a, .menu-toggle, .hero-links a, .type-picker, .search-box, #site-nav a')) {

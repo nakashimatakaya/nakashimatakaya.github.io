@@ -10,7 +10,7 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261227b'
+ASSET_VERSION='20261227c'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
@@ -103,6 +103,12 @@ for lang in ['ja','en']:
  nav=[('profile','Profile' if en else 'プロフィール'),('research','Research' if en else '研究'),('publications','Publications' if en else '論文'),('writing','Writing' if en else '執筆・発信'),('talks','Talks' if en else '講演'),('teaching','Teaching' if en else '教育')]
  title=f'{ENGLISH_NAME} | Anesthesiology, critical care and biostatistics' if en else f"中島誉也（{CV['honorific_suffix']}） | 臨床と統計の橋渡しを。"
  motto='Clinical care. Statistical thinking.' if en else '臨床と統計の橋渡しを。'
+ if en:
+  hero_heading=f'''<h1 class="specialty"><span>Anesthesiology</span> <span><i>&amp;</i> Biostatistics</span></h1>
+    <p class="byline">{esc(ENGLISH_NAME)}</p>'''
+ else:
+  hero_heading=f'''<p class="eyebrow" lang="en">Anesthesiology <span>&amp;</span> Biostatistics</p>
+    <h1 class="hero-name"><span>中島 誉也</span> <span class="degrees" lang="en">{esc(CV["honorific_suffix"])}</span></h1>'''
  hreflang='/en/' if en else '/'
  switch = (f'<a href="../" lang="ja" hreflang="ja" aria-label="日本語で読む">{icon("globe")}日本語</a>' if en
            else f'<a href="./en/" lang="en" hreflang="en">{icon("globe")}English</a>')
@@ -228,11 +234,9 @@ for lang in ['ja','en']:
 <section class="hero" id="top">
  <div class="hero-inner container">
   <div class="hero-copy">
-   <p class="eyebrow" lang="en">Anesthesiology <span>&amp;</span> Biostatistics</p>
-   <h1 class="hero-name">
-    <span class="name-roman" lang="en"><span class="hero-line">Takaya</span> <span class="hero-line">Nakashima</span></span>
-    <span class="signature"><span lang="ja">中島 誉也</span><span class="degrees" lang="en">{esc(CV["honorific_suffix"])}</span></span>
-   </h1>
+   <div class="hero-heading">
+    {hero_heading}
+   </div>
    <p class="hero-lead">{lead_text}</p>
    <div class="hero-links"><a class="button" href="#selected-research">{'代表研究を見る' if not en else 'Selected research'}{icon("down")}</a><a class="quiet-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">{'英文CV' if not en else 'CV'} <small>PDF</small>{icon("external")}</a></div>
   </div>
@@ -283,7 +287,7 @@ for lang in ['ja','en']:
 </section>
 <section class="contact-section" id="contact"><div class="container contact-grid" data-reveal><div><p class="contact-label" lang="en">Contact</p><h2>{'共同研究・講演のご相談' if not en else 'Get in touch'}</h2><p>{esc(cp['contactBody'])}</p></div><div class="contact-links"><a class="email" href="mailto:takaya.nakashima@nagasaki-u.ac.jp">takaya.nakashima<span>@nagasaki-u.ac.jp</span>{icon("external")}</a><div class="inline-links">{for_socials}</div></div></div></section>
 </main>
-<footer class="container site-footer"><span class="footer-name" lang="en">Nagasaki, Japan</span><button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="motion-label">{"Motion" if en else "動き"}</span></button><p>© 2026 Takaya Nakashima</p><a href="#top">{'ページ上部へ' if not en else 'Back to top'}{icon("up")}</a></footer>
+<footer class="container site-footer"><span class="footer-name" lang="en">Nagasaki, Japan</span><button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="motion-label">{"Motion" if en else "動き"}</span></button><p>© 2026 {'Takaya Nakashima' if en else '中島誉也'}</p><a href="#top">{'ページ上部へ' if not en else 'Back to top'}{icon("up")}</a></footer>
 </body>
 </html>'''
  path=ROOT/'en/index.html' if en else ROOT/'index.html';path.parent.mkdir(exist_ok=True,parents=True);path.write_text(html_doc,encoding='utf-8')

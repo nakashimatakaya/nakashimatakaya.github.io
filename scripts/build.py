@@ -10,11 +10,16 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261227c'
+ASSET_VERSION='20261228a'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
  return 'ja' if re.search(r'[\u3040-\u30ff\u3400-\u9fff]', text) else 'en'
+def role_description(text, lang):
+ if lang != 'ja':
+  return esc(text)
+ # Allow line breaks between phrases, and within them when space is limited.
+ return ''.join(f'<span>{esc(phrase)}</span>' for phrase in re.split(r'(?<=[、。])',text) if phrase)
 def icon(name):
  paths = {
   "external": "M5 15 15 5M5 5h10v10",
@@ -113,11 +118,10 @@ for lang in ['ja','en']:
  switch = (f'<a href="../" lang="ja" hreflang="ja" aria-label="日本語で読む">{icon("globe")}日本語</a>' if en
            else f'<a href="./en/" lang="en" hreflang="en">{icon("globe")}English</a>')
  news=d['news']
- # Keep short Japanese phrases together where a line break would split the term.
- lead_text=esc(cp['heroLead'])
- if not en:
-  for phrase in ('長崎大学病院の','麻酔科医','生物統計家です。','敗血症の','治療を','始めるタイミングや、','手術前後の','患者さんの経過を','研究しています。'):
-   lead_text=lead_text.replace(phrase, f'<span>{phrase}</span>')
+ role_rows=''.join(
+  f'<div><dt>{esc(item["role"])} <span>{esc(item["place"])}</span></dt>'
+  f'<dd>{role_description(item["description"],lang)}</dd></div>'
+  for item in cp['heroRoles'])
  profile_intro=esc(cp['profileIntro']) if en else ''.join(f'<span>{esc(x)}</span>' for x in re.findall('[^。]+。?', cp['profileIntro']))
  profile_meta=[('所属','長崎大学病院 臨床研究センター 助手','麻酔集中治療部'),('学位','博士（医学）長崎大学','医歯薬学総合研究科 医療科学専攻、2026年12月2日取得'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Research Associate, Clinical Research Center · Anesthesiology and Intensive Care Medicine'),('Doctoral degree','PhD','Graduate School of Biomedical Sciences, Nagasaki University, December 2, 2026'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
  number_label='Researcher number' if en else '研究者番号'
@@ -237,7 +241,7 @@ for lang in ['ja','en']:
    <div class="hero-heading">
     {hero_heading}
    </div>
-   <p class="hero-lead">{lead_text}</p>
+   <dl class="hero-lead">{role_rows}</dl>
    <div class="hero-links"><a class="button" href="#selected-research">{'代表研究を見る' if not en else 'Selected research'}{icon("down")}</a><a class="quiet-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">{'英文CV' if not en else 'CV'} <small>PDF</small>{icon("external")}</a></div>
   </div>
   <div class="portrait-spread">

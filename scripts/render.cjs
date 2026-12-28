@@ -44,6 +44,14 @@ async function render(page, lang) {
     assert.equal(heading, 'Anesthesiology & Biostatistics');
     assert.match(await page.locator('.byline').textContent(), /^Takaya Nakashima, /);
   }
+  const copy = JSON.parse(await readFile(path.join(root, 'data/copy.json'), 'utf8'))[lang];
+  const roles = await page.locator('.hero-lead > div').evaluateAll(rows => rows.map(row => ({
+    role: row.querySelector('dt').firstChild.textContent.trim(),
+    place: row.querySelector('dt span').textContent,
+    description: row.querySelector('dd').textContent
+  })));
+  assert.deepEqual(roles, copy.heroRoles);
+  assert.equal(roles.length, 2);
   if (share) await page.addStyleTag({ content: photoStyle });
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -103,12 +111,18 @@ async function render(page, lang) {
       if (document.querySelector('.hero-name') && rect('.degrees').top > rect('.hero-name span').bottom) bad.push('wrapped degree');
       if (document.querySelector('.byline') && rect('.byline').top < rect('h1').bottom) bad.push('byline overlap');
       if (heading.bottom > rect('.hero-lead').top) bad.push('intro overlap');
+      const intro = rect('.hero-lead');
       const image = rect('.hero-photo');
+      if (intro.bottom > rect('.hero-links').top + 1) bad.push('roles overlap actions');
+      if (intro.right > image.left + 1 && intro.top < image.bottom && intro.bottom > image.top) bad.push('roles overlap portrait');
+      for (const row of document.querySelectorAll('.hero-lead > div')) {
+        if (row.querySelector('dt').getBoundingClientRect().bottom > row.querySelector('dd').getBoundingClientRect().top + 1) bad.push('role overlaps description');
+      }
       if (rect('.motto').bottom > rect('.hero-photo img').bottom + 2) bad.push('caption overflow');
       if (innerWidth >= 960 && innerHeight >= 704 && rect('.publication-tools').height + rect('header').height + 20 > innerHeight) bad.push('filters clipped');
       if (heading.right > image.left + 1 && heading.bottom > image.top && heading.top < image.bottom) bad.push('headline overlap');
       if (innerWidth >= 960 && Math.abs(rect('.publication-tools').top - rect('.publication-body').top) > 1) bad.push('index columns');
-      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
+      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.hero-lead dt,.hero-lead dd,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
         if (e.clientWidth && e.scrollWidth > e.clientWidth + 2) bad.push('overflow ' + (e.id || e.className || e.tagName));
       }
       for (const e of document.querySelectorAll('.language a, .menu-toggle, .hero-links a, .type-picker, .search-box, #site-nav a')) {

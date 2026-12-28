@@ -1,8 +1,20 @@
 {
   "ja": {
-    "heroLead": "長崎大学病院の麻酔科医・生物統計家です。敗血症の治療を始めるタイミングや、手術前後の患者さんの経過を研究しています。",
+    "heroLead": "長崎大学病院の麻酔科医・生物統計家です。手術の麻酔と集中治療を担当し、臨床研究センターでは他科の医師と研究を設計して診療データを解析しています。",
+    "heroRoles": [
+      {
+        "role": "麻酔科医",
+        "place": "長崎大学病院",
+        "description": "手術室で麻酔を担当し、集中治療室で重症の患者さんを診ています。"
+      },
+      {
+        "role": "生物統計家",
+        "place": "臨床研究センター",
+        "description": "他科の医師と研究を始めるときは、診療で何に迷ったのかを聞きます。誰を対象に何を比べるかを一緒に決め、診療データを解析します。"
+      }
+    ],
     "profileIntro": "長崎大学病院 臨床研究センター 助手。麻酔集中治療部で診療に携わっています。",
-    "profileBody": "臨床研究センターでは、医師や研究者と一緒に研究を計画し、データを解析しています。TXP Medicalとの共同研究にも参加しています。",
+    "profileBody": "手術前後の患者さんの経過や、敗血症の治療を始める時期について研究しています。TXP Medicalとの共同研究にも参加しています。",
     "researchIntro": "診療録や多施設のレジストリを使い、集中治療や周術期の診療で生まれた疑問を検討しています。",
     "researchThemes": [
       {
@@ -34,9 +46,21 @@
     "profileResearch": "敗血症性ショックで昇圧薬を追加する時期を調べた研究を、筆頭・責任著者としてIntensive Care Medicineに発表しました。"
   },
   "en": {
-    "heroLead": "I’m an anesthesiologist and biostatistician at Nagasaki University Hospital. I study treatment timing in sepsis and how patients fare before and after surgery.",
-    "profileIntro": "I practice anesthesiology and intensive care medicine at Nagasaki University Hospital in Japan.",
-    "profileBody": "As a Research Associate at the Clinical Research Center, I work with clinicians to design studies and analyze data. I also collaborate with TXP Medical.",
+    "heroLead": "I’m an anesthesiologist and biostatistician at Nagasaki University Hospital. I care for patients during surgery and in the ICU, design clinical studies with other physicians, and analyze patient data.",
+    "heroRoles": [
+      {
+        "role": "Anesthesiologist",
+        "place": "Nagasaki University Hospital",
+        "description": "I provide anesthesia for surgery and care for critically ill patients in the ICU."
+      },
+      {
+        "role": "Biostatistician",
+        "place": "Clinical Research Center",
+        "description": "When a physician brings me a clinical question, we decide which patients to study and what to compare. I then analyze the data."
+      }
+    ],
+    "profileIntro": "I’m a research associate in the Clinical Research Center at Nagasaki University Hospital in Japan.",
+    "profileBody": "I study how patients fare before and after surgery and how the timing of sepsis treatment relates to patient outcomes. I also collaborate with TXP Medical.",
     "researchIntro": "I use clinical records and multicenter registries to study treatment decisions and patient outcomes in critical care and perioperative medicine.",
     "researchThemes": [
       {

@@ -31,6 +31,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 `http://127.0.0.1:8765/`と`/en/`で表示を確認する。生成されたHTMLもコミットし、`main`へpushするとGitHub Pagesから公開される。
 
+トップの職種、所属、仕事内容は `data/copy.json` の `heroRoles` に言語別に記載する。検索結果やSNSの説明文には `heroLead` を使う。
+
 本文と業績はJavaScriptがなくても読める。CSS、JavaScript、共有画像の変更時は `scripts/build.py` の `ASSET_VERSION` を更新してから再生成する。
 
 CVは`data/content.json`の業績と`data/cv.json`から生成する。`data/cv.json`の`updated_iso`からページ内のCV更新日とPDFリンクの版を生成する。`updated`はPDF内の日付に用いる。

@@ -167,10 +167,14 @@ p { text-wrap: pretty }
 .specialty span { display: block }
 .specialty i { font-weight: 340; color: var(--apricot) }
 .byline { margin-top: var(--s5); font: 500 1.1875rem/1.5 var(--sans); letter-spacing: .01em }
-.hero-lead { margin-top: var(--s4); max-width: 32em; line-height: 1.85; color: var(--mist); text-wrap: balance }
-.hero-lead span, .profile-copy p:first-child span { display: inline-block; max-width: 100% }
-.hero-lead:lang(ja) { max-width: 24em }
-html:lang(en) .hero-lead { line-height: 1.65; text-wrap: pretty; max-width: 32em; font-size: 1.0625em }
+.hero-lead { margin-top: var(--s6); max-width: 34em; color: var(--mist); line-height: 1.75 }
+.hero-lead div + div { margin-top: var(--s5) }
+.hero-lead dt { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; font-weight: 600; color: var(--apricot); line-height: 1.5 }
+.hero-lead dt span { font: 450 var(--small)/1.25 var(--sans); padding-left: var(--s3); border-left: 1px solid var(--tracing); color: var(--mist) }
+.hero-lead dd { margin-top: var(--s1); text-wrap: balance }
+.hero-lead dd:lang(ja) { word-break: auto-phrase }
+.hero-lead:lang(en) { line-height: 1.55 }
+.hero-lead dd span, .profile-copy p:first-child span { display: inline-block; max-width: 100% }
 .hero-links, .study-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); align-items: center }
 .hero-links { margin-top: var(--s8); gap: var(--s8) }
 .button, .quiet-link { border: 0 }
@@ -416,8 +420,7 @@ input[type=search]::-webkit-search-cancel-button { display: none }
   .motto { font-size: var(--small) }
   .motto:lang(en) { font-size: var(--meta) }
   .hero-lead, .hero-links { grid-column: 1 / -1; margin-top: 0 }
-  .hero-lead:lang(ja) { max-width: 36em }
-  html:lang(en) .hero-lead { max-width: 42em }
+  .hero-lead { max-width: 42em }
   .news a { grid-template-columns: minmax(0,1fr) auto; gap: var(--s2) var(--s5) }
   .news .icon { grid-area: 1 / 2 / 3 / 3 }
   .news-label { grid-area: 1 / 1; gap: var(--s4) }
@@ -462,8 +465,10 @@ input[type=search]::-webkit-search-cancel-button { display: none }
   .byline { margin-top: var(--s2) }
   .portrait-spread { grid-area: 2 / 1; margin-top: var(--s6); grid-template-columns: minmax(0,1fr) var(--s10) }
   .hero-photo img { aspect-ratio: 5 / 4; object-position: 50% 60% }
-  .hero-lead { margin-top: var(--s5); line-height: 1.8 }
-  html:lang(en) .hero-lead { line-height: 1.6; font-size: var(--body) }
+  .hero-lead { margin-top: var(--s5); line-height: 1.7 }
+  .hero-lead div + div { margin-top: var(--s4) }
+  .hero-lead dt { column-gap: var(--s2); row-gap: var(--s1) }
+  .hero-lead dt span { font-size: var(--label); padding-left: var(--s2) }
   .hero-links { margin-top: var(--s6); gap: var(--s6) }
   .hero-links .button { padding-inline: var(--s5); gap: var(--s3) }
   .hero-links a { padding-block: var(--s3); font-size: var(--small) }
@@ -513,6 +518,8 @@ input[type=search]::-webkit-search-cancel-button { display: none }
 }
 @media (width < 24em) {
   .hero-lead:lang(ja) { letter-spacing: 0 }
+  .hero-lead:lang(en) dt { align-items: flex-start; flex-direction: column }
+  .hero-lead:lang(en) dt span { border-left: 0; padding-left: 0 }
   .hero .eyebrow { font-size: min(.75rem,4.1vw); letter-spacing: .08em }
   .portrait-spread { grid-template-columns: minmax(0,1fr) var(--s8) }
   .motto:lang(en) { font-size: .9375rem; letter-spacing: 0 }
@@ -574,7 +581,7 @@ input[type=search]::-webkit-search-cancel-button { display: none }
   .selected-study, .paper, .record, .talk-entry, .award-list li { break-inside: avoid }
   .hero-inner { grid-template-columns: 1fr 24%; display: grid; align-items: start }
   .hero .eyebrow, .motto { display: none }
-  .hero-heading, .hero-lead { color: black }
+  .hero-heading, .hero-lead, .hero-lead dt, .hero-lead dt span { color: black }
   .hero-heading h1 { font-size: 2rem }
   .specialty span { display: inline }
   .specialty i { color: inherit }

@@ -287,8 +287,15 @@
     requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
   }
   window.addEventListener('hashchange', selectPaperAnchor);
-  // A native fragment jump can run after deferred scripts when fonts finish loading.
-  window.addEventListener('load', selectPaperAnchor, {once:true});
+  // WebKit may finish its own jump to a results heading after the load event.
+  // Restore the filters above it once the initial page and its fonts are laid out.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted || !links.some(link => link.hash === location.hash)) return;
+    const initialHash = location.hash;
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (location.hash === initialHash) selectPaperAnchor();
+    }));
+  }, {once:true});
   document.querySelectorAll('a[href="#publications"], a[href="#peer-reviewed"]').forEach(link => {
     if (index.contains(link)) return;
     link.addEventListener('click', event => {

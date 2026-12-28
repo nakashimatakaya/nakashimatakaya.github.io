@@ -10,7 +10,7 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261228a'
+ASSET_VERSION='20261228b'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
@@ -107,12 +107,14 @@ for lang in ['ja','en']:
  papers=[(y,p) for y,p in all_papers if p.get('peerReviewed')]
  nav=[('profile','Profile' if en else 'プロフィール'),('research','Research' if en else '研究'),('publications','Publications' if en else '論文'),('writing','Writing' if en else '執筆・発信'),('talks','Talks' if en else '講演'),('teaching','Teaching' if en else '教育')]
  title=f'{ENGLISH_NAME} | Anesthesiology, critical care and biostatistics' if en else f"中島誉也（{CV['honorific_suffix']}） | 臨床と統計の橋渡しを。"
- motto='Clinical care. Statistical thinking.' if en else '臨床と統計の橋渡しを。'
+ heading_font='' if en else f'<link rel="preload" href="{base}fonts/zen-old-mincho-headings.woff2" as="font" type="font/woff2" crossorigin>'
  if en:
-  hero_heading=f'''<h1 class="specialty"><span>Anesthesiology</span> <span><i>&amp;</i> Biostatistics</span></h1>
+  hero_heading=f'''<p class="eyebrow motto">Clinical care. Statistical thinking.</p>
+    <h1 class="specialty"><span>Anesthesiology</span> <span><i>&amp;</i> Biostatistics</span></h1>
     <p class="byline">{esc(ENGLISH_NAME)}</p>'''
  else:
   hero_heading=f'''<p class="eyebrow" lang="en">Anesthesiology <span>&amp;</span> Biostatistics</p>
+    <p class="motto"><span>臨床と統計の</span><span>橋渡しを<span class="period">。</span></span></p>
     <h1 class="hero-name"><span>中島 誉也</span> <span class="degrees" lang="en">{esc(CV["honorific_suffix"])}</span></h1>'''
  hreflang='/en/' if en else '/'
  switch = (f'<a href="../" lang="ja" hreflang="ja" aria-label="日本語で読む">{icon("globe")}日本語</a>' if en
@@ -214,9 +216,10 @@ for lang in ['ja','en']:
 <meta name="twitter:creator" content="@naka_takaya">
 <meta name="twitter:image" content="https://nakashimatakaya.github.io/share-{lang}.jpg?v={ASSET_VERSION}">
 <meta name="twitter:image:alt" content="{'Takaya Nakashima, MD, PhD, Nagasaki University Hospital' if en else '長崎大学病院の麻酔科医・生物統計家 中島誉也'}">
-<meta name="theme-color" content="#102f30">
+<meta name="theme-color" content="#fbf8f2">
 <link rel="icon" href="{base}favicon.svg?v={ASSET_VERSION}" type="image/svg+xml">
 <link rel="preload" href="{base}portrait.jpg" as="image" fetchpriority="high">
+{heading_font}
 <link rel="preload" href="{base}fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}fonts/newsreader-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}style.css?v={ASSET_VERSION}">
@@ -244,10 +247,7 @@ for lang in ['ja','en']:
    <dl class="hero-lead">{role_rows}</dl>
    <div class="hero-links"><a class="button" href="#selected-research">{'代表研究を見る' if not en else 'Selected research'}{icon("down")}</a><a class="quiet-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">{'英文CV' if not en else 'CV'} <small>PDF</small>{icon("external")}</a></div>
   </div>
-  <div class="portrait-spread">
-   <div class="hero-photo"><img src="{base}portrait.jpg" alt="{'中島誉也のポートレート' if not en else 'Portrait of Takaya Nakashima'}" width="1968" height="1968" fetchpriority="high"></div>
-   <p class="motto">{motto}</p>
-  </div>
+  <div class="hero-photo"><img src="{base}portrait.jpg" alt="{'中島誉也のポートレート' if not en else 'Portrait of Takaya Nakashima'}" width="1968" height="1968" fetchpriority="high"></div>
  </div>
 </section>
 <aside class="news"><a class="container" href="{esc(news['href'])}" target="_blank" rel="noopener noreferrer">

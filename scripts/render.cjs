@@ -11,22 +11,22 @@ const share = process.argv.includes('--share');
 const out = path.resolve(process.env.PREVIEW_DIR || path.join(root, '..', 'portfolio-preview'));
 const widths = [320, 360, 375, 383, 384, 390, 412, 430, 540, 599, 600, 640, 768, 820, 839, 840, 912, 959, 960, 1024, 1119, 1120, 1200, 1280, 1366, 1440, 1600, 1920];
 const photoStyle = `
-  body { height: 630px; overflow: hidden; background: var(--pine) }
-  .site-header { position: absolute; top: 78px; left: 62px }
+  body { height: 630px; overflow: hidden; border-bottom: 14px solid var(--wine) }
+  .site-header { position: absolute; top: 49px; left: 66px }
   .header-inner { min-height: 0; width: auto; border: 0 }
   #site-nav, .language, .menu-toggle, .hero-links, .hero-lead,
   .news, .section, .site-footer, .contact-section, .scroll-progress { display: none !important }
-  .brand img { width: 50px; height: 50px }
-  .hero-inner { width: 1076px; margin: 0 auto; padding: 0; height: 630px; grid-template-columns: 620px 456px }
-  .hero-copy { padding: 75px 20px 0 0 }
-  .hero .eyebrow { font-size: 17px; margin-bottom: 24px }
-  .hero-name { font-size: 94px }
-  .degrees { font-size: 24px }
-  .specialty { font-size: 79px }
-  .byline { font-size: 27px; margin-top: 25px }
-  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--mist); font-size: 23px; margin-top: 6px }
-  html:lang(ja) .hero-copy::after { content: "長崎大学病院"; margin-top: 18px; font-size: 26px; letter-spacing: .07em }
-  .motto { font-size: 20px }
+  .brand img { width: 55px; height: 55px }
+  .hero-inner { width: 1068px; margin: 0 auto; padding: 48px 0; height: 616px; grid-template-columns: 590px 430px; gap: 48px }
+  .hero-copy { align-self: center; padding-top: 76px }
+  .hero .eyebrow { font-size: 27px; margin-bottom: 17px }
+  .hero .motto:lang(ja) { font-size: 84px }
+  .hero-name { font-size: 43px; margin-top: 35px }
+  .degrees { font-size: 29px }
+  .specialty { font-size: 83px }
+  .byline { font-size: 29px; margin-top: 25px }
+  .hero-copy::after { content: "Nagasaki University Hospital"; display: block; color: var(--muted); font-size: 24px; margin-top: 5px }
+  html:lang(ja) .hero-copy::after { content: "長崎大学病院　麻酔科医・生物統計家"; margin-top: 10px; font-size: 23px; letter-spacing: .04em }
 `;
 
 async function render(page, lang) {
@@ -52,11 +52,15 @@ async function render(page, lang) {
   })));
   assert.deepEqual(roles, copy.heroRoles);
   assert.equal(roles.length, 2);
+  assert.equal(await page.locator('.motto').textContent(), lang === 'ja' ? '臨床と統計の橋渡しを。' : 'Clinical care. Statistical thinking.');
   if (share) await page.addStyleTag({ content: photoStyle });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map(image => image.decode()));
   });
+  if (lang === 'ja') {
+    assert.ok(await page.evaluate(() => Array.from(document.fonts).some(face => face.family.includes('Zen Old Mincho') && face.status === 'loaded')), 'Japanese heading font not loaded');
+  }
   if (share) {
     assert.ok(await page.evaluate(() => {
       const photo = document.querySelector('.hero-photo img');
@@ -65,7 +69,9 @@ async function render(page, lang) {
         photo.naturalWidth === 1968 && photo.getBoundingClientRect().bottom < innerHeight &&
         header.scrollWidth <= header.clientWidth + 1 &&
         header.getBoundingClientRect().top > document.querySelector('.brand').getBoundingClientRect().bottom &&
-        header.getBoundingClientRect().bottom < innerHeight - 85;
+        header.getBoundingClientRect().bottom < innerHeight - 85 &&
+        header.getBoundingClientRect().right < photo.getBoundingClientRect().left &&
+        header.parentElement.getBoundingClientRect().bottom < innerHeight - 30;
     }), 'Check the portrait, typeface and text placement before exporting');
     await page.screenshot({ path: path.join(root, 'share-' + lang + '.jpg'), quality: 95 });
     return;
@@ -88,7 +94,7 @@ async function render(page, lang) {
   });
   const issues = [];
   const screens = widths.map(width => [width, width < 600 ? 844 : 920]);
-  screens.push([320,568], [375,667], [390,730], [820,410]);
+  screens.push([320,568], [375,667], [390,730], [820,410], [1280,720], [1366,768], [1440,900]);
   for (const [width, height] of screens) {
     await page.setViewportSize({ width, height });
     const failures = await page.evaluate(async () => {
@@ -105,7 +111,16 @@ async function render(page, lang) {
       if (rect('header').height > 90) bad.push('tall header');
       if (document.querySelector('.hero-photo img').width > 500) bad.push('portrait width');
       const heading = rect('.hero-heading');
-      if (rect('.motto').left < rect('.hero-photo img').right + 3) bad.push('caption overlap');
+      const motto = rect('.motto');
+      const title = rect('h1');
+      if (motto.bottom > title.top + 1) bad.push('motto overlaps title');
+      if (motto.left < heading.left - 6 || motto.right > heading.right + 1) bad.push('motto outside heading');
+      const photo = rect('.hero-photo img');
+      if (photo.height < 160 || photo.width < 190 || photo.height > photo.width * 1.46) bad.push('portrait proportions');
+      if (innerWidth < 600 && (heading.bottom > photo.top || photo.bottom + 10 > rect('.hero-lead').top)) bad.push('mobile ordering');
+      if (innerWidth >= 1200 && Math.abs(photo.bottom - rect('.hero-links').bottom) > 2) bad.push('desktop portrait alignment');
+      if ((innerWidth === 390 && innerHeight >= 844 || innerWidth >= 1280 && innerHeight >= 720) &&
+          rect('.hero-links').bottom > innerHeight) bad.push('actions outside viewport');
       const lines = [...document.querySelectorAll('.specialty span, .hero-name span, .byline')];
       if (lines.some(line => line.offsetHeight > parseFloat(getComputedStyle(line).lineHeight) + 1)) bad.push('wrapped heading');
       if (document.querySelector('.hero-name') && rect('.degrees').top > rect('.hero-name span').bottom) bad.push('wrapped degree');
@@ -118,11 +133,11 @@ async function render(page, lang) {
       for (const row of document.querySelectorAll('.hero-lead > div')) {
         if (row.querySelector('dt').getBoundingClientRect().bottom > row.querySelector('dd').getBoundingClientRect().top + 1) bad.push('role overlaps description');
       }
-      if (rect('.motto').bottom > rect('.hero-photo img').bottom + 2) bad.push('caption overflow');
+      if (motto.bottom > photo.bottom) bad.push('motto outside portrait spread');
       if (innerWidth >= 960 && innerHeight >= 704 && rect('.publication-tools').height + rect('header').height + 20 > innerHeight) bad.push('filters clipped');
       if (heading.right > image.left + 1 && heading.bottom > image.top && heading.top < image.bottom) bad.push('headline overlap');
       if (innerWidth >= 960 && Math.abs(rect('.publication-tools').top - rect('.publication-body').top) > 1) bad.push('index columns');
-      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.hero-lead dt,.hero-lead dd,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
+      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.motto,.hero-lead dt,.hero-lead dd,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
         if (e.clientWidth && e.scrollWidth > e.clientWidth + 2) bad.push('overflow ' + (e.id || e.className || e.tagName));
       }
       for (const e of document.querySelectorAll('.language a, .menu-toggle, .hero-links a, .type-picker, .search-box, #site-nav a')) {
@@ -151,6 +166,28 @@ async function render(page, lang) {
     const visible = await page.evaluate(() =>
       [...document.querySelectorAll('.paper:not([hidden]) h5 a')].map(a => a.getAttribute('href')).sort());
     assert.deepEqual(visible, expected, lang + ' #' + key);
+  }
+  // Switching language while filtering should land on the filters, not below them.
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(url + '#letters');
+    await page.waitForFunction(() => document.querySelector('.language a').hash === '#letters');
+    // The published server resolves directory links to index.html. A file URL does not.
+    const destination = new URL(await page.locator('.language a').getAttribute('href'), page.url());
+    const alternate = path.join(root, lang === 'ja' ? 'en/index.html' : 'index.html');
+    destination.pathname += 'index.html';
+    assert.equal(destination.href, pathToFileURL(alternate).href + '#letters');
+    await page.goto(destination.href);
+    await page.waitForFunction(from => document.documentElement.lang !== from &&
+      document.querySelector('.type-picker select').value === 'letters', lang, { timeout: 3500 });
+    const gap = await page.evaluate(async () => {
+      await document.fonts.ready;
+      // Sample after the fragment navigation and its next layout pass.
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done))));
+      return document.querySelector('.publication-index').getBoundingClientRect().top -
+        document.querySelector('header').getBoundingClientRect().bottom;
+    });
+    assert.ok(gap >= -1 && gap < 56, lang + ' ' + width + 'px filter position ' + gap);
   }
   console.log(lang, widths.length + ' widths, ' + screens.length + ' viewports', sizes, issues);
   if (issues.length) process.exitCode = 1;

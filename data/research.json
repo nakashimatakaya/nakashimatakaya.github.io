@@ -64,5 +64,93 @@
         "href": "https://doi.org/10.1536/ihj.23-659"
       }
     ]
+  },
+  "figures": {
+    "https://doi.org/10.1007/s00134-026-08575-3": {
+      "type": "risk",
+      "caption": {
+        "ja": "重み付け後の28日死亡リスク",
+        "en": "Weighted 28-day mortality risk"
+      },
+      "labels": {
+        "ja": [
+          "3時間以内",
+          "3時間を超え6時間以内"
+        ],
+        "en": [
+          "Within 3 h",
+          "After 3 h and within 6 h"
+        ]
+      },
+      "values": [
+        48.1,
+        53.0
+      ],
+      "note": {
+        "ja": "ノルアドレナリンが0.25 μg/kg/minに達した時点を起点としました。リスク差は−5.0ポイント（95%信頼区間 −6.8〜−3.2）。",
+        "en": "Time starts when norepinephrine reaches 0.25 μg/kg/min. Risk difference −5.0 percentage points (95% CI −6.8 to −3.2)."
+      }
+    },
+    "https://doi.org/10.1186/s44158-026-00464-x": {
+      "type": "counts",
+      "caption": {
+        "ja": "入院中の死亡21件の内訳",
+        "en": "When the 21 in-hospital deaths occurred"
+      },
+      "labels": {
+        "ja": [
+          "ICU在室中",
+          "ICU退室後"
+        ],
+        "en": [
+          "In the ICU",
+          "After ICU discharge"
+        ]
+      },
+      "values": [
+        10,
+        11
+      ],
+      "note": {
+        "ja": "解析対象は成人のICU入室643件。丸1つが死亡1件に相当します。",
+        "en": "Each dot is one death among 643 adult ICU admissions."
+      }
+    },
+    "https://doi.org/10.1536/ihj.23-659": {
+      "type": "time",
+      "caption": {
+        "ja": "ICU入室からの推定時間",
+        "en": "Estimated time from ICU admission"
+      },
+      "labels": {
+        "ja": [
+          "急性心不全",
+          "大動脈解離"
+        ],
+        "en": [
+          "Acute heart failure",
+          "Aortic dissection"
+        ]
+      },
+      "values": [
+        30,
+        40
+      ],
+      "intervals": [
+        [
+          23,
+          37
+        ],
+        [
+          33,
+          47
+        ]
+      ],
+      "domain": 50,
+      "note": {
+        "ja": "解析した疾患のうち2つを抜粋しました。括弧内の値と横線は95%信頼区間です。",
+        "en": "Two diagnoses shown. Values in parentheses and horizontal lines indicate 95% confidence intervals."
+      }
+    }
   }
 }

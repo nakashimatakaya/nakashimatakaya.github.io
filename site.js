@@ -6,11 +6,11 @@
   const motionButton = document.querySelector('.motion-toggle');
   const header = document.querySelector('.site-header');
   const language = document.querySelector('.language a');
-  const catalog = document.querySelector('.catalog');
+  const catalog = document.getElementById('publications');
   const index = catalog.querySelector('.publication-index');
   const menuLinks = [...navigation.querySelectorAll('a')].map(link => ({
     link,
-    target: link.hash === '#publications' ? catalog : document.getElementById(link.hash.slice(1))
+    target: document.getElementById(link.hash.slice(1))
   }));
   const progress = document.querySelector('.scroll-progress');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -117,8 +117,7 @@
   document.addEventListener('focusin', event => event.target.closest('[data-reveal]')?.classList.add('is-in'));
   configureMotion();
 
-  // The publications index lives inside Research. The last section is often
-  // shorter than the viewport, so it becomes current at the end of the page.
+  // The last section can be shorter than the viewport.
   let currentLink;
   function markSection(range) {
     const threshold = header.offsetHeight + Math.min(150, window.innerHeight / 5);
@@ -178,7 +177,7 @@
     item, reviewed: item.hasAttribute('data-reviewed'),
     category: item.closest('.publications').id,
     words: normalize([item.closest('.publication-group').querySelector('h4').textContent,
-      ...[...item.querySelectorAll('.paper-meta span, h5, .authors, .publication-note')].map(n => n.textContent),
+      ...[...item.querySelectorAll('.paper-meta span, h5, .paper-source, .authors, .publication-note')].map(n => n.textContent),
       item.querySelector('a').href].join(' '))
   }));
   const pageSize = 4;
@@ -284,7 +283,9 @@
       expanded = false;
       renderPapers();
     }
-    requestAnimationFrame(() => index.scrollIntoView({behavior:'instant'}));
+    // The main section link includes its heading. A filter link starts at the controls.
+    const target = key === all ? catalog : index;
+    requestAnimationFrame(() => target.scrollIntoView({behavior:'instant'}));
   }
   window.addEventListener('hashchange', selectPaperAnchor);
   // WebKit may finish its own jump to a results heading after the load event.

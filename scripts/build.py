@@ -1,6 +1,6 @@
 from pathlib import Path
 import json, html, re
-from datetime import date
+from datetime import date, datetime
 ROOT=Path(__file__).resolve().parent.parent
 D=json.loads((ROOT/'data/content.json').read_text(encoding='utf-8'))
 C=json.loads((ROOT/'data/copy.json').read_text(encoding='utf-8'))
@@ -10,7 +10,7 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261228b'
+ASSET_VERSION='20261229a'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
@@ -83,20 +83,91 @@ def paper(p,lang):
  authors=esc(p['authorsPre'])+f'<strong>{esc(p["me"])}</strong>'+esc(p['authorsPost'])
  review=('査読あり' if lang=='ja' else 'Peer reviewed') if p.get('peerReviewed') else ('演題査読あり' if lang=='ja' else 'Reviewed abstract') if p.get('abstractReviewed') else ''
  kind={'letter': ('リサーチレター','Research Letter'), 'correspondence': ('レター（Correspondence）','Correspondence'), 'correction': ('訂正','Correction'), 'preprint': ('プレプリント（査読前）','Preprint (not peer reviewed)')}.get(p.get('type'), ('',''))[lang=='en']
- tags=' · '.join(x for x in [review,role,kind] if x)
+ annotations=[(key,tag) for key,tag in (('review',review),('authorship',role),('kind',kind)) if tag]
+ tags=''.join(f'<span class="{key}">{esc(tag)}</span>' for key,tag in annotations)
  note=f'<p class="publication-note">{esc(p["publicationNote"])}</p>' if p.get('publicationNote') else ''
- return f'<li class="paper"{" data-reviewed" if p.get("peerReviewed") else ""}><div class="paper-meta"><span>{esc(p["venue"])}</span>{f"<span>{esc(tags)}</span>" if tags else ""}</div><h5 lang="{text_lang(p["title"])}"><a href="{esc(p["href"])}" target="_blank" rel="noopener noreferrer">{esc(p["title"])}{icon("external")}</a></h5><p class="authors" lang="{text_lang(p["authorsPre"]+p["me"]+p["authorsPost"])}">{authors}</p>{note}</li>'
+ return f'''<li class="paper"{" data-reviewed" if p.get("peerReviewed") else ""}>
+  <div class="paper-meta">{tags}</div>
+  <h5 lang="{text_lang(p["title"])}"><a href="{esc(p["href"])}" target="_blank" rel="noopener noreferrer">{esc(p["title"])}{icon("external")}</a></h5>
+  <p class="paper-source" lang="{text_lang(p["venue"])}">{esc(p["venue"])}</p>
+  <p class="authors" lang="{text_lang(p["authorsPre"]+p["me"]+p["authorsPost"])}">{authors}</p>{note}
+ </li>'''
 def publication_groups(rows,lang):
  groups={}
  for year,item in rows: groups.setdefault(year,[]).append(item)
  return ''.join(f'<div class="publication-group"><h4 class="publication-year">{esc(year)}</h4><ol class="paper-list">'+''.join(paper(p,lang) for p in items)+'</ol></div>' for year,items in groups.items())
+def timeline(lang):
+ # Use the starts of clinical appointments and the ends of degrees in the CV.
+ en = lang == 'en'
+ positions = {job: period.split(' - ')[0] for period,job,_ in CV['positions']}
+ degrees = {degree: period.split(' - ')[-1] for period,degree,_ in CV['education']}
+ rows = [
+  (degrees['PhD'], '博士（医学）取得', '長崎大学大学院医歯薬学総合研究科 医療科学専攻',
+   'PhD, Nagasaki University', 'Graduate School of Biomedical Sciences'),
+  (positions['Research Associate'], '長崎大学病院 臨床研究センター 助手', '',
+   'Research Associate, Clinical Research Center', 'Nagasaki University Hospital'),
+  (positions['Physician'], '長崎大学病院 麻酔集中治療部', '',
+   'Physician, Anesthesiology and Intensive Care Medicine', 'Nagasaki University Hospital'),
+  (positions['Junior Resident'], '長崎大学病院 初期臨床研修開始', '',
+   'Junior residency, Nagasaki University Hospital', ''),
+  (degrees['MD, School of Medicine'], '長崎大学医学部 卒業', '', 'MD, Nagasaki University', '')
+ ]
+ steps=[]
+ for when,ja_title,ja_note,en_title,en_note in rows:
+  title,note = (en_title,en_note) if en else (ja_title,ja_note)
+  day = ',' in when
+  dt = datetime.strptime(when, '%B %d, %Y' if day else '%B %Y')
+  timestamp = dt.strftime('%Y-%m-%d' if day else '%Y-%m')
+  when_text = dt.strftime('%Y.%m.%d' if day else '%Y.%m')
+  extra = f'<small>{esc(note)}</small>' if note else ''
+  steps.append(f'<li><time datetime="{timestamp}">{when_text}</time><div>{esc(title)}{extra}</div></li>')
+ return f'<ol class="timeline">{"".join(steps)}</ol>'
+
+def study_figure(x,lang):
+ # Visible labels and geometry share the same estimates. Charts are keyed by DOI.
+ f = R['figures'].get(x['href'])
+ if not f: return ''
+ if len(f['labels'][lang]) != len(f['values']):
+  raise ValueError(f"Check figure labels for {x['href']} ({lang})")
+ kind = f['type']
+ rows = []
+ for i,(label,value) in enumerate(zip(f['labels'][lang],f['values'])):
+  if kind == 'risk':
+   display = f'{value:.1f}<small>%</small>'
+   mark = f'<i style="width:{value}%"></i>'
+  elif kind == 'counts':
+   display = str(value) + ('<small>件</small>' if lang=='ja' else '')
+   mark = '<i></i>' * value
+  elif kind == 'time':
+   low,high = f['intervals'][i]
+   scale = f['domain']
+   assert 0 <= low <= value <= high <= scale
+   unit = '時間' if lang == 'ja' else ' h'
+   display = f'{value}<small>{unit}</small> <span class="ci">({low}–{high})</span>'
+   mark = (f'<i class="interval" style="left:{low/scale:.1%};width:{(high-low)/scale:.1%}"></i>'
+           f'<i class="estimate" style="left:{value/scale:.1%}"></i>')
+  else:
+   raise ValueError(kind)
+  rows.append(f'<div><dt>{esc(label)}</dt><dd>{display}<span aria-hidden="true" class="plot">{mark}</span></dd></div>')
+ return (f'<figure class="finding {kind}"><figcaption>{esc(f["caption"][lang])}</figcaption>'
+         f'<dl>{"".join(rows)}</dl><p>{esc(f["note"][lang])}</p></figure>')
+
 def selected_study(x,lang):
- label='原著論文' if lang=='ja' else 'Read the paper'
- code_link=link(x['code'],'解析コード' if lang=='ja' else 'Analysis code') if x.get('code') else ''
- return f'''<details class="selected-study">
- <summary><span class="study-citation" lang="en">{esc(x["journal"])} <small lang="{lang}">{esc(x["year"])} · {esc(x["role"])}</small></span>
- <span class="study-title">{esc(x["title"])}</span><span class="plus" aria-hidden="true"></span></summary>
- <div class="study-summary"><p>{esc(x["body"])}</p><p class="study-methods">{esc(x["methods"])}</p><div class="study-links">{link(x["href"],label)}{code_link}</div></div></details>'''
+ en=lang=='en'
+ context=f'<span class="visually-hidden"> {esc(x["title"])}</span>'
+ label=('Read the paper' if en else '原著論文')+context
+ code_link=link(x['code'],('Analysis code' if en else '解析コード')+context) if x.get('code') else ''
+ return f'''<article class="selected-study">
+  <h3 class="study-title">{esc(x["title"])}</h3>
+  <div class="study-citation"><cite lang="en">{esc(x["journal"])}</cite><small>{esc(x["year"])} · {esc(x["role"])}</small></div>
+  {study_figure(x,lang)}
+  <div class="study-actions">
+   <details class="study-details"><summary><span>{"Study details" if en else "研究の詳細"}{context}</span><span class="plus" aria-hidden="true"></span></summary>
+    <div class="study-summary"><p>{esc(x["body"])}</p><p class="study-methods">{esc(x["methods"])}</p></div>
+   </details>
+   <div class="study-links">{link(x["href"],label)}{code_link}</div>
+  </div>
+ </article>'''
 
 SOCIALS=[('researchmap','https://researchmap.jp/nakataka8228'),('Google Scholar',SCHOLAR),('ResearchGate',RESEARCHGATE),('ORCID','https://orcid.org/0009-0001-4214-3945'),('LinkedIn',LINKEDIN),('GitHub','https://github.com/nakashimatakaya'),('X','https://x.com/naka_takaya'),('note','https://note.com/nakashima_takaya')]
 for_socials=''.join(link(url, name) for name, url in SOCIALS)
@@ -124,11 +195,11 @@ for lang in ['ja','en']:
   f'<div><dt>{esc(item["role"])} <span>{esc(item["place"])}</span></dt>'
   f'<dd>{role_description(item["description"],lang)}</dd></div>'
   for item in cp['heroRoles'])
- profile_intro=esc(cp['profileIntro']) if en else ''.join(f'<span>{esc(x)}</span>' for x in re.findall('[^。]+。?', cp['profileIntro']))
- profile_meta=[('所属','長崎大学病院 臨床研究センター 助手','麻酔集中治療部'),('学位','博士（医学）長崎大学','医歯薬学総合研究科 医療科学専攻、2026年12月2日取得'),('共同研究','TXP Medical',''),('資格・使用言語','統計検定 準1級','R・Python')] if not en else [('Affiliation','Nagasaki University Hospital','Research Associate, Clinical Research Center · Anesthesiology and Intensive Care Medicine'),('Doctoral degree','PhD','Graduate School of Biomedical Sciences, Nagasaki University, December 2, 2026'),('Collaboration','TXP Medical',''),('Skills','JSS Certificate, Grade Pre-1','R and Python')]
- number_label='Researcher number' if en else '研究者番号'
- profile_meta.append(('e-Rad',f"{number_label} {CV['erad_researcher_number']}",''))
- meta=''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}{f"<small>{esc(c)}</small>" if c else ""}</dd></div>' for a,b,c in profile_meta)
+ profile_intro=esc(cp['profileIntro'])
+ profile_paper=esc(cp['profileResearch']).replace("Intensive Care Medicine",'<cite lang="en">Intensive Care Medicine</cite>')
+ profiles=dict(SOCIALS)
+ network=['researchmap','Google Scholar','ORCID','ResearchGate','LinkedIn']
+ cv_link=link(f'{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}', 'CV (PDF)' if en else '英文CV (PDF)')
  awards=''.join(f'<li><span>{esc(a["date"])}</span><div><h3>{link(a["href"],esc(a["title"])) if a.get("href") else esc(a["title"])}</h3><p>{esc(a["org"])}</p><p>{esc(a["desc"])}</p></div></li>' for a in d['awards'])
  societies=''.join(f'<li>{esc(x["name"])} <span>{esc(x["since"])}</span></li>' for x in d['societies'])
  themes=''.join(f'<div class="research-row"><span class="theme-no">0{i+1}</span><h4>{esc(x["title"])}</h4><p>{esc(x["body"])}</p></div>' for i,x in enumerate(cp['researchThemes']))
@@ -159,14 +230,13 @@ for lang in ['ja','en']:
   publication_blocks.append(f'<section class="publications" id="{anchor}" aria-labelledby="{anchor}-title"><div class="publication-heading"><h3 id="{anchor}-title">{esc(heading)} <small>{len(rows)}</small></h3></div>{body}</section>')
  publications_html=''.join(publication_blocks)
  search_label='Title, journal, author, year or DOI' if en else '論文名、雑誌名、著者名、年、DOIで検索'
- placeholder='Title, author, DOI…' if en else '論文名、著者名、DOIなど'
+ placeholder='Title, author, DOI…' if en else '論文名・著者名・DOIなど'
  filter_label='Publication type' if en else '業績の種類'
  publication_links=''.join(
   f'<li{" hidden" if key in ("publications","peer-reviewed") else ""}><a href="#{key}"><span>{esc(name)}</span>'
   f'<span class="index-count">{count}</span></a></li>' for key,name,count in filters)
  publication_options=''.join(f'<option value="{key}" data-label="{esc(name)}">{esc(name)} ({count})</option>' for key,name,count in filters)
- publication_index=f'''<div class="publication-index" id="publications"><div class="publication-tools">
-  <div class="index-heading"><h3 id="pub-index-title">{"論文・抄録" if not en else "Publications"}</h3>{link(SCHOLAR, "Google Scholar", "index-source")}</div>
+ publication_index=f'''<div class="publication-index"><div class="publication-tools">
   <div class="search-tools" hidden>
    <div class="search-box"><label for="paper-query" class="visually-hidden">{search_label}</label>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -184,6 +254,7 @@ for lang in ['ja','en']:
  review_items=''.join(f'<li>{esc(x["journal"])} <span>{esc(x["years"])}</span></li>' for x in CV.get('peer_review_service',[]))
  service_html=f'<div class="works"><div class="subsection-head"><h3>{review_heading}</h3></div><ul class="society-list">{review_items}</ul></div>' if review_items else ''
  cv_update=f'英文CVは{UPDATED.year}年{UPDATED.month}月{UPDATED.day}日に更新' if not en else f'Academic CV updated {UPDATED.day} {UPDATED:%B %Y}'
+ research_jump=f'<a class="jump" href="#publications">{"Find a publication" if en else "論文を探す"}{icon("down")}</a>'
  profile_index=f'''<nav class="hero-index" aria-label="{'業績の概要' if not en else 'Portfolio index'}">
   <a href="#peer-reviewed"><strong>{len(papers)}</strong><span>{'査読論文' if not en else 'Peer-reviewed papers'}</span>{icon("down")}</a>
   <a href="#writing"><strong>{len(writings)}</strong><span>{'執筆・翻訳' if not en else 'Writing & translation'}</span>{icon("down")}</a>
@@ -256,17 +327,36 @@ for lang in ['ja','en']:
 </a></aside>
 <section class="section container" id="profile">
  {section_head('01','PROFILE','プロフィール' if not en else 'About me',extra=profile_index)}
- <div class="profile-grid"><div class="profile-copy"><p>{profile_intro}</p><p>{esc(cp['profileBody'])}</p><p>{esc(cp['profileResearch'])}</p><div class="inline-links">{link('https://researchmap.jp/nakataka8228','researchmap')}{link(LINKEDIN,'LinkedIn')}{link(SCHOLAR,'Google Scholar')}{link(RESEARCHGATE,'ResearchGate')}{link('https://orcid.org/0009-0001-4214-3945','ORCID')}<a class="text-link" href="{base}Takaya_Nakashima_CV.pdf?v={CV["updated_iso"]}" target="_blank" rel="noopener noreferrer">CV (PDF){icon("external")}</a></div><p class="cv-updated">{esc(cv_update)}</p></div><dl class="profile-facts">{meta}</dl></div>
+ <div class="profile-grid">
+  <div class="profile-copy">
+   <p class="profile-lead">{profile_intro}</p>
+   <p>{esc(cp['profileBody'])}</p><p>{profile_paper}</p>
+   <div class="inline-links">{''.join(link(profiles[name],name) for name in network)}{cv_link}</div>
+   <p class="cv-updated">{esc(cv_update)}</p>
+  </div>
+  <div class="profile-history">
+   <h3>{"Education and appointments" if en else "略歴"}</h3>{timeline(lang)}
+   <dl class="profile-facts">
+    <div><dt>{"Skills" if en else "資格・使用言語"}</dt><dd>{"JSS Certificate, Grade Pre-1 · R and Python" if en else "統計検定 準1級　R・Python"}</dd></div>
+    <div><dt>e-Rad</dt><dd>{"Researcher number" if en else "研究者番号"} {esc(CV['erad_researcher_number'])}</dd></div>
+   </dl>
+  </div>
+ </div>
  <details class="disclosure profile-details" id="awards"><summary><span>{'受賞・所属学会' if not en else 'Awards & memberships'}</span><span aria-hidden="true" class="plus"></span></summary><div class="award-grid"><ol class="award-list">{awards}</ol><div><h3>{'所属学会' if not en else 'Memberships'}</h3><ul class="society-list">{societies}</ul></div></div></details>
  <details class="disclosure" id="funding"><summary><span>{'研究助成' if not en else 'Research funding'}</span><span aria-hidden="true" class="plus"></span></summary><ol class="record-list">{''.join(record(x,lang,'funding') for x in d['funding'])}</ol></details>
 </section>
 <section class="section research-section" id="research"><div class="container">
- {section_head('02','RESEARCH','研究と論文' if not en else 'Research & publications',cp['researchIntro'])}
- <div class="selected-research" id="selected-research"><div class="subsection-head"><h3>{'代表研究' if not en else 'Selected research'}</h3><a class="jump" href="#publications">{"Find a publication" if en else "論文を探す"}{icon("down")}</a></div>{''.join(selected_study(x,lang) for x in R[lang]['items'])}</div>
+ <div class="selected-research" id="selected-research">
+  {section_head('02','RESEARCH','代表研究' if not en else 'Selected research',cp['researchIntro'],research_jump)}
+  <div class="study-group" data-reveal>{''.join(selected_study(x,lang) for x in R[lang]['items'])}</div>
+ </div>
  <details class="disclosure methods"><summary><span>{'研究領域と解析方法' if not en else 'Research focus & methods'}</span><span class="plus" aria-hidden="true"></span></summary>
  <div class="research-themes">{themes}</div>
  <div class="keyword-area"><h3>{"Research keywords" if en else "研究キーワード"}</h3><ul>{keywords}</ul></div></details>
- <div class="catalog" id="peer-reviewed" role="region" aria-labelledby="pub-index-title">
+</div></section>
+<section class="section container publications-section" id="publications">
+ {section_head('03','PUBLICATIONS','論文・抄録' if not en else 'Publications',extra=link(SCHOLAR,'Google Scholar','index-source'))}
+ <div class="catalog" id="peer-reviewed">
  {publication_index}
  <div class="publication-body">
   <div class="query-summary" role="status"></div>
@@ -275,18 +365,18 @@ for lang in ['ja','en']:
  </div>
  </div>
  <details class="disclosure" id="works"><summary><span>{'開発・制作' if not en else 'Tools & applications'}</span><span aria-hidden="true" class="plus"></span></summary><div class="work-grid">{works}</div></details>
-</div></section>
+</section>
 <section class="section container" id="writing">
- {section_head('03','WRITING','執筆と発信' if not en else 'Writing & articles',cp['writingIntro'])}
+ {section_head('04','WRITING','執筆と発信' if not en else 'Writing & articles',cp['writingIntro'])}
  <ol class="record-list writing-list">{''.join(record(w,lang,'writing') for w in writings[:4])}</ol><details class="disclosure"><summary><span>{'これまでの執筆・翻訳を見る' if not en else 'Earlier writing & translation'}</span><span class="plus" aria-hidden="true"></span></summary><ol class="record-list">{''.join(record(w,lang,'writing') for w in writings[4:])}</ol></details>
  <div class="notes" id="note"><div class="subsection-head"><h3>note</h3>{link('https://note.com/nakashima_takaya','記事一覧' if not en else 'All articles')}</div><ul>{notes}</ul></div>
 </section>
 <section class="section talks-section" id="talks"><div class="container">
- {section_head('04','TALKS','講演・学会発表' if not en else 'Talks & presentations')}
+ {section_head('05','TALKS','講演・学会発表' if not en else 'Talks & presentations')}
  {talk_archive(d['talks'],lang)}
 </div></section>
 <section class="section container" id="teaching">
- {section_head('05','TEACHING','担当授業・講座' if not en else 'Teaching',cp['teachingIntro'])}
+ {section_head('06','TEACHING','担当授業・講座' if not en else 'Teaching',cp['teachingIntro'])}
  <ol class="record-list teaching-list">{''.join(record(x,lang,'teaching') for x in d['teaching'])}</ol>{service_html}
 </section>
 <section class="contact-section" id="contact"><div class="container contact-grid" data-reveal><div><p class="contact-label" lang="en">Contact</p><h2>{'共同研究・講演のご相談' if not en else 'Get in touch'}</h2><p>{esc(cp['contactBody'])}</p></div><div class="contact-links"><a class="email" href="mailto:takaya.nakashima@nagasaki-u.ac.jp">takaya.nakashima<span>@nagasaki-u.ac.jp</span>{icon("external")}</a><div class="inline-links">{for_socials}</div></div></div></section>

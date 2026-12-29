@@ -92,6 +92,20 @@ async function render(page, lang) {
     missing: [], duplicates: [], photo: 1968, overlays: 0,
     counts: [totals.length, totals.filter(p => p.peerReviewed).length, data.talks.length, data.teaching.length]
   });
+  const research = JSON.parse(await readFile(path.join(root, 'data/research.json'), 'utf8'));
+  const plots = await page.locator('.selected-study').evaluateAll(studies => studies.map(study => ({
+    doi: study.querySelector('.study-links a').href,
+    caption: study.querySelector('figcaption')?.textContent,
+    labels: [...study.querySelectorAll('dt')].map(dt => dt.textContent),
+    marks: [...study.querySelectorAll('.plot')].map(plot => plot.childElementCount)
+  })));
+  assert.deepEqual(plots, research[lang].items.map(item => {
+    const figure = research.figures[item.href];
+    return {
+      doi: item.href, caption: figure.caption[lang], labels: figure.labels[lang],
+      marks: figure.values.map(n => figure.type === 'counts' ? n : figure.type === 'time' ? 2 : 1)
+    };
+  }));
   const issues = [];
   const screens = widths.map(width => [width, width < 600 ? 844 : 920]);
   screens.push([320,568], [375,667], [390,730], [820,410], [1280,720], [1366,768], [1440,900]);
@@ -137,12 +151,22 @@ async function render(page, lang) {
       if (innerWidth >= 960 && innerHeight >= 704 && rect('.publication-tools').height + rect('header').height + 20 > innerHeight) bad.push('filters clipped');
       if (heading.right > image.left + 1 && heading.bottom > image.top && heading.top < image.bottom) bad.push('headline overlap');
       if (innerWidth >= 960 && Math.abs(rect('.publication-tools').top - rect('.publication-body').top) > 1) bad.push('index columns');
-      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.hero-heading,.motto,.hero-lead dt,.hero-lead dd,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
+      for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,.profile-grid,.profile-copy,.profile-facts,.timeline,.selected-study,.finding dl>div,.study-links,.study-actions,.paper,.paper-source,.authors,.section-head,.hero-heading,.motto,.hero-lead dt,.hero-lead dd,.specialty span,.byline,.hero-index a,.type-picker,#site-nav,.search-box,.brand,.hero-links,.email,.site-footer')) {
         if (e.clientWidth && e.scrollWidth > e.clientWidth + 2) bad.push('overflow ' + (e.id || e.className || e.tagName));
       }
-      for (const e of document.querySelectorAll('.language a, .menu-toggle, .hero-links a, .type-picker, .search-box, #site-nav a')) {
+      for (const e of document.querySelectorAll('.language a, .menu-toggle, .hero-links a, .type-picker, .search-box, #site-nav a, .study-details summary, .study-links a, .inline-links a, .publication-tools nav a')) {
         const r = e.getBoundingClientRect();
         if (r.width && (r.height < 43.9 || r.width < 43.9)) bad.push('small target ' + e.textContent);
+      }
+      const figures = [...document.querySelectorAll('.finding')];
+      for (const figure of figures) {
+        const rows = [...figure.querySelectorAll('dl>div')];
+        if (rows.some(row => row.querySelector('dd').getBoundingClientRect().bottom >
+          row.querySelector('.plot').getBoundingClientRect().top + 1)) bad.push('label overlaps figure');
+      }
+      if (innerWidth >= 960) {
+        const tops = figures.map(f => f.querySelector('dl').getBoundingClientRect().top);
+        if (Math.max(...tops) - Math.min(...tops) > 1) bad.push('study rows');
       }
       return bad;
     });

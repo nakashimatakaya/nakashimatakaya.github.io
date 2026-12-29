@@ -8,7 +8,7 @@ GitHub Pagesで公開する日英の静的サイト。
 - `site.js`：モバイルメニュー、業績検索、種類別の絞り込み、アニメーションと停止操作
 - `data/content.json`：業績・リンク・日付・トップのお知らせ
 - `data/copy.json`：プロフィールなどの紹介文
-- `data/research.json`：日英の代表研究紹介、著者役割、論文・解析コードへのリンク
+- `data/research.json`：日英の代表研究の紹介文、図の数値、著者の役割、原著と解析コードへのリンク
 - `scripts/build.py`：日英HTMLの生成
 - [DESIGN.md](DESIGN.md)：配色、文字サイズ、画面幅に応じた配置と表示の確認手順
 - `scripts/render.cjs`：日英の表示検査とSNS共有用画像の生成
@@ -17,7 +17,7 @@ GitHub Pagesで公開する日英の静的サイト。
 - `portrait.png`：旧URLとの互換用に残す写真
 - `share-ja.jpg`、`share-en.jpg`：SNS共有用のページプレビュー（1200×630px）
 - `Takaya_Nakashima_CV.pdf`：ダウンロード用CV
-- `data/cv.json`：CV用の経歴・学歴・書誌情報
+- `data/cv.json`：サイトの略歴と英文CVに使う経歴・学歴・書誌情報
 - `scripts/build_cv.py`：英文CVの生成（ReportLabを使用）
 
 ## 更新
@@ -32,6 +32,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 `http://127.0.0.1:8765/`と`/en/`で表示を確認する。生成されたHTMLもコミットし、`main`へpushするとGitHub Pagesから公開される。
 
 トップの職種、所属、仕事内容は `data/copy.json` の `heroRoles` に言語別に記載する。検索結果やSNSの説明文には `heroLead` を使う。
+
+代表研究の図を更新するときは `data/research.json` の `figures` と日英の研究紹介を原著と照合する。日英の各項目の `href` と同じDOIのURLで図を指定する。
 
 本文と業績はJavaScriptがなくても読める。CSS、JavaScript、共有画像の変更時は `scripts/build.py` の `ASSET_VERSION` を更新してから再生成する。
 

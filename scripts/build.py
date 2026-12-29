@@ -10,7 +10,7 @@ SCHOLAR=CV['google_scholar_url']
 RESEARCHGATE=CV['researchgate_url']
 ENGLISH_NAME=f"Takaya Nakashima, {CV['honorific_suffix']}"
 UPDATED=date.fromisoformat(CV['updated_iso'])
-ASSET_VERSION='20261229a'
+ASSET_VERSION='20261229b'
 LINKEDIN='https://www.linkedin.com/in/%E8%AA%89%E4%B9%9F-%E4%B8%AD%E5%B3%B6-a26263443/'
 esc=lambda s:html.escape(str(s),quote=True)
 def text_lang(text):
@@ -123,46 +123,18 @@ def timeline(lang):
   steps.append(f'<li><time datetime="{timestamp}">{when_text}</time><div>{esc(title)}{extra}</div></li>')
  return f'<ol class="timeline">{"".join(steps)}</ol>'
 
-def study_figure(x,lang):
- # Visible labels and geometry share the same estimates. Charts are keyed by DOI.
- f = R['figures'].get(x['href'])
- if not f: return ''
- if len(f['labels'][lang]) != len(f['values']):
-  raise ValueError(f"Check figure labels for {x['href']} ({lang})")
- kind = f['type']
- rows = []
- for i,(label,value) in enumerate(zip(f['labels'][lang],f['values'])):
-  if kind == 'risk':
-   display = f'{value:.1f}<small>%</small>'
-   mark = f'<i style="width:{value}%"></i>'
-  elif kind == 'counts':
-   display = str(value) + ('<small>件</small>' if lang=='ja' else '')
-   mark = '<i></i>' * value
-  elif kind == 'time':
-   low,high = f['intervals'][i]
-   scale = f['domain']
-   assert 0 <= low <= value <= high <= scale
-   unit = '時間' if lang == 'ja' else ' h'
-   display = f'{value}<small>{unit}</small> <span class="ci">({low}–{high})</span>'
-   mark = (f'<i class="interval" style="left:{low/scale:.1%};width:{(high-low)/scale:.1%}"></i>'
-           f'<i class="estimate" style="left:{value/scale:.1%}"></i>')
-  else:
-   raise ValueError(kind)
-  rows.append(f'<div><dt>{esc(label)}</dt><dd>{display}<span aria-hidden="true" class="plot">{mark}</span></dd></div>')
- return (f'<figure class="finding {kind}"><figcaption>{esc(f["caption"][lang])}</figcaption>'
-         f'<dl>{"".join(rows)}</dl><p>{esc(f["note"][lang])}</p></figure>')
-
 def selected_study(x,lang):
  en=lang=='en'
+ result=re.sub(r'\*\*([^*]+)\*\*',r'<b>\1</b>',esc(x['result']))
  context=f'<span class="visually-hidden"> {esc(x["title"])}</span>'
- label=('Read the paper' if en else '原著論文')+context
- code_link=link(x['code'],('Analysis code' if en else '解析コード')+context) if x.get('code') else ''
+ label=('Paper' if en else '原著')+context
+ code_link=link(x['code'],('Code' if en else '解析コード')+context) if x.get('code') else ''
  return f'''<article class="selected-study">
   <h3 class="study-title">{esc(x["title"])}</h3>
   <div class="study-citation"><cite lang="en">{esc(x["journal"])}</cite><small>{esc(x["year"])} · {esc(x["role"])}</small></div>
-  {study_figure(x,lang)}
+  <p class="study-result">{result}</p>
   <div class="study-actions">
-   <details class="study-details"><summary><span>{"Study details" if en else "研究の詳細"}{context}</span><span class="plus" aria-hidden="true"></span></summary>
+   <details class="study-details"><summary><span>{"Details" if en else "研究の詳細"}{context}</span><span class="plus" aria-hidden="true"></span></summary>
     <div class="study-summary"><p>{esc(x["body"])}</p><p class="study-methods">{esc(x["methods"])}</p></div>
    </details>
    <div class="study-links">{link(x["href"],label)}{code_link}</div>
@@ -254,7 +226,7 @@ for lang in ['ja','en']:
  review_items=''.join(f'<li>{esc(x["journal"])} <span>{esc(x["years"])}</span></li>' for x in CV.get('peer_review_service',[]))
  service_html=f'<div class="works"><div class="subsection-head"><h3>{review_heading}</h3></div><ul class="society-list">{review_items}</ul></div>' if review_items else ''
  cv_update=f'英文CVは{UPDATED.year}年{UPDATED.month}月{UPDATED.day}日に更新' if not en else f'Academic CV updated {UPDATED.day} {UPDATED:%B %Y}'
- research_jump=f'<a class="jump" href="#publications">{"Find a publication" if en else "論文を探す"}{icon("down")}</a>'
+ research_jump=f'<a class="jump" href="#publications">{"Find papers" if en else "論文を探す"}{icon("down")}</a>'
  profile_index=f'''<nav class="hero-index" aria-label="{'業績の概要' if not en else 'Portfolio index'}">
   <a href="#peer-reviewed"><strong>{len(papers)}</strong><span>{'査読論文' if not en else 'Peer-reviewed papers'}</span>{icon("down")}</a>
   <a href="#writing"><strong>{len(writings)}</strong><span>{'執筆・翻訳' if not en else 'Writing & translation'}</span>{icon("down")}</a>

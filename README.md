@@ -8,7 +8,7 @@ GitHub Pagesで公開する日英の静的サイト。
 - `site.js`：モバイルメニュー、業績検索、種類別の絞り込み、アニメーションと停止操作
 - `data/content.json`：業績・リンク・日付・トップのお知らせ
 - `data/copy.json`：プロフィールなどの紹介文
-- `data/research.json`：日英の代表研究の紹介文、図の数値、著者の役割、原著と解析コードへのリンク
+- `data/research.json`：日英の代表研究の問いと結果、解析方法、著者の役割、原著と解析コードへのリンク
 - `scripts/build.py`：日英HTMLの生成
 - [DESIGN.md](DESIGN.md)：配色、文字サイズ、画面幅に応じた配置と表示の確認手順
 - `scripts/render.cjs`：日英の表示検査とSNS共有用画像の生成
@@ -33,7 +33,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 トップの職種、所属、仕事内容は `data/copy.json` の `heroRoles` に言語別に記載する。検索結果やSNSの説明文には `heroLead` を使う。
 
-代表研究の図を更新するときは `data/research.json` の `figures` と日英の研究紹介を原著と照合する。日英の各項目の `href` と同じDOIのURLで図を指定する。
+代表研究の更新時は `data/research.json` で日英の結果と原著の数値を照合する。`result` に常に表示する結果を書き、主な数値を `**48.1%**` のように囲む。詳細欄には `body` と `methods` が入る。日英で同じ原著のDOIを指定する。
 
 本文と業績はJavaScriptがなくても読める。CSS、JavaScript、共有画像の変更時は `scripts/build.py` の `ASSET_VERSION` を更新してから再生成する。
 

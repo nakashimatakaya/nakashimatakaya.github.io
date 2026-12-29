@@ -7,7 +7,8 @@
         "journal": "Intensive Care Medicine",
         "year": "2026",
         "role": "First and corresponding author",
-        "body": "We emulated a target trial using data from 3,810 patients. Once norepinephrine reached 0.25 μg/kg/min, the estimated 28-day mortality risk was 48.1% for starting vasopressin within 3 hours and 53.0% for starting it after 3 but within 6 hours. The risk difference was −5.0 percentage points (95% CI −6.8 to −3.2).",
+        "result": "Estimated 28-day mortality was **48.1%** for vasopressin initiation within 3 hours of reaching the norepinephrine threshold and **53.0%** for initiation after 3 but within 6 hours.",
+        "body": "We emulated a target trial in 3,810 patients with septic shock. Follow-up began when the norepinephrine dose reached 0.25 μg/kg/min. The weighted 28-day risk difference was −5.0 percentage points (95% CI −6.8 to −3.2).",
         "methods": "Target trial emulation · Clone-censor-weight method · MIMIC-IV · eICU-CRD",
         "href": "https://doi.org/10.1007/s00134-026-08575-3",
         "code": "https://github.com/nakashimatakaya/vasopressin-timing-target-trial-emulation"
@@ -17,7 +18,8 @@
         "journal": "Journal of Anesthesia, Analgesia and Critical Care",
         "year": "2026",
         "role": "First and corresponding author",
-        "body": "We studied 643 adult ICU admissions with a registry diagnosis of anaphylactic shock in Japan. Of the 21 patients who died in hospital, 11 died after leaving the ICU alive.",
+        "result": "Among 643 adult ICU admissions, 21 patients died in hospital, **10** in the ICU and **11** after ICU discharge.",
+        "body": "We used the Japanese Intensive Care Patient Database (JIPAD) to study adults with a registry diagnosis of anaphylactic shock. We examined their clinical presentation, treatment and outcomes until hospital discharge.",
         "methods": "Multicenter registry · JIPAD · Fiscal years 2015–2023",
         "href": "https://doi.org/10.1186/s44158-026-00464-x"
       },
@@ -26,7 +28,8 @@
         "journal": "International Heart Journal",
         "year": "2024",
         "role": "First and corresponding author",
-        "body": "We estimated when the mean lactate curve for each diagnosis first fell below 1 mmol/L after admission to intensive care. The estimates were 30 hours for acute heart failure (95% CI 23 to 37) and 40 hours for aortic dissection (95% CI 33 to 47).",
+        "result": "The estimated time from ICU admission was **30 hours** for acute heart failure and **40 hours** for aortic dissection.",
+        "body": "For each diagnosis, we estimated when the mean lactate curve first fell below 1 mmol/L. The 95% confidence intervals were 23 to 37 hours for acute heart failure and 33 to 47 hours for aortic dissection.",
         "methods": "Functional data analysis · Nonlinear mixed-effects models",
         "href": "https://doi.org/10.1536/ihj.23-659"
       }
@@ -40,7 +43,8 @@
         "journal": "Intensive Care Medicine",
         "year": "2026",
         "role": "筆頭・責任著者",
-        "body": "敗血症性ショックの3,810例を対象に、ノルアドレナリンが一定量に達した後、バソプレシンを追加する時期が異なる2つの治療方針を比較しました。重み付け後の28日死亡リスクは、3時間以内に追加する方針で48.1%、3時間を超え6時間以内に追加する方針で53.0%でした（リスク差 −5.0ポイント、95%信頼区間 −6.8〜−3.2）。",
+        "result": "重み付け後の28日死亡リスクは、ノルアドレナリンが基準量に達してから3時間以内に追加する方針で**48.1%**、3時間を超え6時間以内では**53.0%**でした。",
+        "body": "敗血症性ショックの3,810例を対象に、ノルアドレナリンの投与量が0.25 μg/kg/minに達した時点から追跡しました。重み付け後の28日死亡リスク差は−5.0ポイント（95%信頼区間 −6.8〜−3.2）でした。",
         "methods": "Target trial emulation · Clone-censor-weight法 · MIMIC-IV · eICU-CRD",
         "href": "https://doi.org/10.1007/s00134-026-08575-3",
         "code": "https://github.com/nakashimatakaya/vasopressin-timing-target-trial-emulation"
@@ -50,7 +54,8 @@
         "journal": "Journal of Anesthesia, Analgesia and Critical Care",
         "year": "2026",
         "role": "筆頭・責任著者",
-        "body": "日本の集中治療データベースで、アナフィラキシーショックと登録された成人のICU入室643件を調べました。入院中の死亡21件のうち、10件はICU在室中、11件はICU退室後でした。",
+        "result": "成人のICU入室643件のうち、院内死亡は21件でした。内訳はICU在室中が**10件**、退室後が**11件**です。",
+        "body": "日本の集中治療データベース（JIPAD）でアナフィラキシーショックと登録された成人を対象に、ICU入室時の状態と治療内容、退室後を含む入院中の転帰を調べました。",
         "methods": "多施設レジストリ · JIPAD · 2015〜2023年度",
         "href": "https://doi.org/10.1186/s44158-026-00464-x"
       },
@@ -59,98 +64,11 @@
         "journal": "International Heart Journal",
         "year": "2024",
         "role": "筆頭・責任著者",
-        "body": "集中治療室への入室後、疾患ごとに推定した血中乳酸値の平均曲線が初めて1 mmol/Lを下回るまでの時間を調べました。急性心不全では30時間（95%信頼区間 23〜37時間）、大動脈解離では40時間（同 33〜47時間）でした。",
+        "result": "ICU入室からの推定時間は、急性心不全で**30時間**、大動脈解離で**40時間**でした。",
+        "body": "疾患別に推定した血中乳酸値の平均曲線が初めて1 mmol/Lを下回るまでの時間を調べました。95%信頼区間は急性心不全で23〜37時間、大動脈解離で33〜47時間でした。",
         "methods": "関数データ解析 · 非線形混合効果モデル",
         "href": "https://doi.org/10.1536/ihj.23-659"
       }
     ]
-  },
-  "figures": {
-    "https://doi.org/10.1007/s00134-026-08575-3": {
-      "type": "risk",
-      "caption": {
-        "ja": "重み付け後の28日死亡リスク",
-        "en": "Weighted 28-day mortality risk"
-      },
-      "labels": {
-        "ja": [
-          "3時間以内",
-          "3時間を超え6時間以内"
-        ],
-        "en": [
-          "Within 3 h",
-          "After 3 h and within 6 h"
-        ]
-      },
-      "values": [
-        48.1,
-        53.0
-      ],
-      "note": {
-        "ja": "ノルアドレナリンが0.25 μg/kg/minに達した時点を起点としました。リスク差は−5.0ポイント（95%信頼区間 −6.8〜−3.2）。",
-        "en": "Time starts when norepinephrine reaches 0.25 μg/kg/min. Risk difference −5.0 percentage points (95% CI −6.8 to −3.2)."
-      }
-    },
-    "https://doi.org/10.1186/s44158-026-00464-x": {
-      "type": "counts",
-      "caption": {
-        "ja": "入院中の死亡21件の内訳",
-        "en": "When the 21 in-hospital deaths occurred"
-      },
-      "labels": {
-        "ja": [
-          "ICU在室中",
-          "ICU退室後"
-        ],
-        "en": [
-          "In the ICU",
-          "After ICU discharge"
-        ]
-      },
-      "values": [
-        10,
-        11
-      ],
-      "note": {
-        "ja": "解析対象は成人のICU入室643件。丸1つが死亡1件に相当します。",
-        "en": "Each dot is one death among 643 adult ICU admissions."
-      }
-    },
-    "https://doi.org/10.1536/ihj.23-659": {
-      "type": "time",
-      "caption": {
-        "ja": "ICU入室からの推定時間",
-        "en": "Estimated time from ICU admission"
-      },
-      "labels": {
-        "ja": [
-          "急性心不全",
-          "大動脈解離"
-        ],
-        "en": [
-          "Acute heart failure",
-          "Aortic dissection"
-        ]
-      },
-      "values": [
-        30,
-        40
-      ],
-      "intervals": [
-        [
-          23,
-          37
-        ],
-        [
-          33,
-          47
-        ]
-      ],
-      "domain": 50,
-      "note": {
-        "ja": "解析した疾患のうち2つを抜粋しました。括弧内の値と横線は95%信頼区間です。",
-        "en": "Two diagnoses shown. Values in parentheses and horizontal lines indicate 95% confidence intervals."
-      }
-    }
   }
 }
